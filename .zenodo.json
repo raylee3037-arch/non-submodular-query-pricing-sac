@@ -1,0 +1,22 @@
+{
+  "title": "Non-Submodular Query Pricing in Arithmetic Tensor Geometry: Exact Cutoffs and Quadratic Vanishing",
+  "creators": [
+    {
+      "name": "Li, Guicong"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Preprint (35 pages, 2 figures), complete LaTeX source, 55-module (485-declaration) Lean 4.34.0 + Mathlib formalization, automated axiom-audit verification log, and exact rational companion calculator.",
+  "license": "MIT",
+  "keywords": [
+    "submodularity",
+    "information theory",
+    "Shannon entropy",
+    "arithmetic tensor geometry",
+    "simultaneous adelic comparison",
+    "polymatroid",
+    "Lean 4",
+    "formal verification"
+  ]
+}
