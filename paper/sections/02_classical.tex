@@ -1,0 +1,165 @@
+\section{Abstract Non-Submodularity and Exact Classical Approximation Distance}\label{sec:classical}
+
+Before introducing any arithmetic or geometric structure, we isolate the combinatorial bill underlying both our single-gate and variable-height two-port bridge systems, recall why standard classical cost models enforce decreasing marginals, and prove an exact minimax $\ell_\infty$ approximation distance and realizability theorem linking any non-submodular jump $\jump$ directly to the discrete entropic region and the cones of polymatroids and submodular functions.
+
+\subsection{Partial-Bridge Bills and Classical Decreasing-Marginal Models}\label{sec:classical-bill}
+
+Fix a common background and three distinct readings $D, A, P$ (the held item, the extra source, and the target query). A \emph{bill} is a set function $F\colon 2^{\{D,A,P\}}\to\bR$ assigning the incremental cost of attaching a subset $S$ above the common background, with $F(\emptyset)=0$. For a context $S$ and a reading $q$, write the marginal fee as $\mathrm{fee}_F(S,q) = F(S\cup\{q\}) - F(S)$. Comparing the \emph{exact same} first-time query $P$ under the strictly nested contexts $S_{\rm small} = \{D\} \subset \{A,D\} = S_{\rm large}$ yields the quote pair
+\begin{equation}\label{eq:quote-pair}
+ \mathrm{quote}(F) = \bigl(\mathrm{early},\,\mathrm{late}\bigr)
+ = \bigl(\mathrm{fee}_F(\{D\},P),\;\mathrm{fee}_F(\{A,D\},P)\bigr),
+\end{equation}
+where $A\notin S_{\rm small}$ and $P\notin S_{\rm large}$. A quote pair $q=(q_{\rm early}, q_{\rm late})$ is \emph{decreasing} if $q_{\rm late}\le q_{\rm early}$. Recall that $F$ is \emph{submodular} if $F(S\cap T) + F(S\cup T) \le F(S) + F(T)$ for all $S,T\subseteq\{D,A,P\}$; defining the submodular slack
+\begin{equation}\label{eq:slack}
+ \mathrm{slack}(F) = F(\{A,D\}) + F(\{P,D\}) - F(\{D\}) - F(\{A,P,D\}) = \mathrm{early} - \mathrm{late},
+\end{equation}
+every submodular bill satisfies $\mathrm{slack}(F)\ge 0$ and hence has a decreasing quote pair.
+
+For any subset $T\subseteq\{D,A,P\}$, let $I_T(S) \coloneqq \mathbf{1}_{S\cap T\ne\emptyset}$ denote the coverage indicator of $T$ (writing $I_A, I_P, I_D$ for singletons). Both our single-gate bill (\Cref{sec:single-gate}) and our variable-height two-port bridge bill (\Cref{sec:cutoff}) share the following eight-subset form.
+
+\begin{definition}[Three-Item Partial-Bridge Bill]\label{def:partial-bill}
+Given parameters $a,p,d,\jump\in\bR$, define the three-item partial-bridge bill $F_{a,p,d,\jump}\colon 2^{\{D,A,P\}}\to\bR$ by
+\begin{equation}\label{eq:partial-bill}
+ F_{a,p,d,\jump}(S) \;=\; a\,I_A(S) + p\,I_P(S) + I_D(S)\bigl(1-I_P(S)\bigr)\bigl(d - \jump\,I_A(S)\bigr).
+\end{equation}
+\end{definition}
+
+Here $a=F(\{A\})$, $p=F(\{P\})$, and $d=F(\{D\})$ are the standalone fees; $A$ and $P$ are additive together ($F(\{A,P\})=a+p$); the query $P$ persistently supplies $D$ ($F(\{P,D\})=p$ and $F(\{A,P,D\})=a+p$); and attaching $A$ reduces the residual fee of $D$ from $d$ to $d-\jump$ ($F(\{A,D\}) = a+d-\jump$). The full-supply special case $\jump=d$ (where $A$ also covers $D$ completely, so $F(\{A,D\})=a$) coincides with the symmetric piecewise tariff
+\begin{equation}\label{eq:tariff}
+ F_{a,p,d,d}(S) = (a-d)\,I_A(S) + (p-d)\,I_P(S) + d\max\bigl(I_D(S),\, I_A(S)+I_P(S)\bigr),
+\end{equation}
+which is monotone whenever $0\le d\le\min(a,p)$. Direct evaluation of~\eqref{eq:partial-bill} on~\eqref{eq:quote-pair}--\eqref{eq:slack} yields:
+
+\begin{lemma}[Nested-Evidence Accounting]\label{lem:abstract-obstruction}
+For every partial-bridge bill $F = F_{a,p,d,\jump}$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathrm{quote}(F) = (p-d,\; p-d+\jump)$, so $\mathrm{late}-\mathrm{early} = \jump$ and $\mathrm{slack}(F) = -\jump$.
+\item If $\jump>0$, then $F$ is not submodular, and every decreasing quote pair $q=(q_{\rm early},q_{\rm late})$ with $q_{\rm late}\le q_{\rm early}$ satisfies
+\begin{equation}\label{eq:uniform-error}
+ \max\bigl(\abs{q_{\rm early} - (p-d)},\;\abs{q_{\rm late} - (p-d+\jump)}\bigr) \;\ge\; \frac{\jump}{2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate from $F(\{D\})=d$, $F(\{A,D\})=a+d-\jump$, $F(\{P,D\})=p$, and $F(\{A,P,D\})=a+p$. For~(ii), $\mathrm{slack}(F)=-\jump<0$ refutes submodularity. If $q_{\rm late}\le q_{\rm early}$ and $M$ denotes the left-hand side of~\eqref{eq:uniform-error}, then $q_{\rm early}-(p-d)\le M$ and $(p-d+\jump)-q_{\rm late}\le M$; summing gives $\jump+(q_{\rm early}-q_{\rm late})\le 2M$, hence $M\ge\jump/2$.
+\end{proof}
+
+Standard information-theoretic and combinatorial cost models all produce decreasing quote pairs under nested contexts~\cite{CoverThomas2006,Fujishige2005,Oxley2011}. For completeness, we record the exact scope verified unconditionally in our Lean~4 formalization (compressing the routine proofs).
+
+\begin{proposition}[Classical Decreasing-Marginal Models]\label{prop:classical-falls}
+Each of the following families produces a decreasing quote pair ($q_{\rm late}\le q_{\rm early}$) for every nested context $S_{\rm small}\subseteq S_{\rm large}$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Countable discrete Shannon conditional entropy:} for any (possibly countably infinite) discrete joint distribution $P(z,a,x)$ with finite coarse conditional entropy $\Hshannon(X\mid Z)<\infty$, the finer entropy $\Hshannon(X\mid Z,A)$ converges absolutely and satisfies $\Hshannon(X\mid Z,A)\le\Hshannon(X\mid Z)$.
+\item \emph{Linear subspace rank:} for finite-dimensional submodules $U\le B$ and $W$ of a module over a division ring $k$, $\dim_k(B+W)-\dim_k B \le \dim_k(U+W)-\dim_k U$.
+\item \emph{Matroid rank:} for subsets $U\subseteq B$ and $W$ of a matroid $M$ with $\rk_M(B\cup W)<\infty$, $\rk_M(B\cup W)-\rk_M(B)\le \rk_M(U\cup W)-\rk_M(U)$.
+\item \emph{Nonnegative mixtures and shifts:} any finite or convergent countable nonnegative linear combination $\sum_{i\in I} w_i q^{(i)}$ ($w_i\ge 0$) of decreasing quote pairs shifted by a common per-query constant $c_0\in\bR$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), writing $\mathrm{term}(u,v)=u(\log v-\log u)$ ($0\log 0=0$), applying $\log y\le y-1$ to $y=vc/(ut)$ gives $\mathrm{term}(u,v)\le u(\log t-\log c)+vc/t-u$ whenever $0\le u\le v$ and $u\le c\le t$; summing over $a$ cancels the correction terms $vc/t-u$ identically and dominates $\Hshannon(X\mid Z,A)$ termwise by the summable majorant $\Hshannon(X\mid Z)$ (extending the standard finite conditioning inequality~\cite[Thm.~2.6.5]{CoverThomas2006} to countable alphabets). Parts~(ii) and~(iii) follow directly from submodule modularity ($\dim(B\cap W)\ge\dim(U\cap W)$) and matroid submodularity~\cite{Oxley2011}. Part~(iv) is immediate because nonnegative linear combinations and uniform shifts preserve $q_{\rm late}\le q_{\rm early}$.
+\end{proof}
+
+\subsection{Exact Minimax Approximation Distance and Realizability Characterization}\label{sec:classical-exact-dist}
+
+\Cref{lem:abstract-obstruction} and \Cref{prop:classical-falls} rule out exact fitting and give a $\jump/2$ lower bound on the two nested quotes. In fact, in the spirit of $\ell_\infty$ approximation distance to submodular functions~\cite{ChierichettiDasguptaKumar2022}, we can compute the \emph{exact} minimax $\ell_\infty$ distance between $F_{a,p,d,\jump}$ and classical models across total bills, nested quotes, and all twelve first-time marginal queries simultaneously, and characterize \emph{precisely} when this lower bound is realized inside the discrete entropic region.
+
+Let $\mathcal{S}$ denote the cone of all submodular set functions $G\colon 2^{\{D,A,P\}}\to\bR$, and let $\mathcal{P}\subset\mathcal{S}$ denote the cone of all \emph{polymatroids} (monotone submodular set functions with $G(\emptyset)=0$). Let $\mathcal{H}_{\rm fin}\subset\mathcal{P}$ denote the \emph{finite discrete entropic region} of set functions $S\mapsto\Hshannon(X_S)$ realized by finite discrete joint distributions $(X_D,X_A,X_P)$---unlike its polymatroid outer bound $\mathcal{P}$, the entropic region is not a convex cone in general~\cite{Hannula2024}---and let $\mathcal{M}_{\rm mix}\subset\mathcal{P}$ denote the cone of finite nonnegative linear combinations of linear subspace or matroid rank functions on $\{D,A,P\}$. Note that every nonnegative linear combination of coverage indicators $I_T$ is a \emph{normal polymatroid} (coverage function) lying in $\mathcal{H}_{\rm fin}\cap\mathcal{M}_{\rm mix}$~\cite{Hannula2024}. Let $\mathcal{E} = \{(S,q) : S\subseteq\{D,A,P\},\, q\in\{D,A,P\}\setminus S\}$ be the set of all twelve first-time marginal queries.
+
+\begin{theorem}[Exact Approximation Distance and Realizability Characterization]\label{thm:exact-distance}
+Let $F = F_{a,p,d,\jump}$ be a three-item partial-bridge bill~\eqref{eq:partial-bill} with $\jump\ge 0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Universal lower bounds:} Every submodular function $G\in\mathcal{S}$ satisfies
+\[
+ \max_{S\subseteq\{D,A,P\}} \abs{G(S)-F(S)} \;\ge\; \frac{\jump}{4},
+ \qquad
+ \max_{(S,q)\in\mathcal{E}} \abs{\mathrm{fee}_G(S,q)-\mathrm{fee}_F(S,q)} \;\ge\; \frac{\jump}{2},
+\]
+and over all decreasing quote pairs $q=(q_{\rm early},q_{\rm late})$ with $q_{\rm late}\le q_{\rm early}$, the unconstrained pair minimum equals $\jump/2$ identically (attained by the midpoint $q_{\rm early}=q_{\rm late}=p-d+\jump/2$ without any restriction on $a,p,d$).
+\item \emph{Quantitative separation outside the feasibility region:} Define the feasibility condition
+\begin{equation}\label{eq:shannon-feasible}
+ 0 \;\le\; \jump \;\le\; \min(2a,\, 2d)
+ \qquad\text{and}\qquad
+ d - \frac{\jump}{2} \;\le\; p,
+\end{equation}
+and put $L \coloneqq \max\{\jump-a,\, \jump-d,\, d-p\}$. Whenever~\eqref{eq:shannon-feasible} fails, we have $L > \jump/2$, and \emph{every} monotone set function $G\colon 2^{\{D,A,P\}}\to\bR$ obeys
+\begin{equation}\label{eq:outside-gap}
+ \max_{S\subseteq\{D,A,P\}} \abs{G(S)-F(S)} \;\ge\; \frac{L}{2} \;>\; \frac{\jump}{4},
+ \qquad
+ \max_{(S,q)\in\mathcal{E}} \abs{\mathrm{fee}_G(S,q)-\mathrm{fee}_F(S,q)} \;\ge\; L \;>\; \frac{\jump}{2}.
+\end{equation}
+\item \emph{Necessary and sufficient realizability and infimum characterization:} Let $\mathcal{C}$ be any monotone classical class with $\mathcal{H}_{\rm fin}\subseteq\mathcal{C}\subseteq\mathcal{P}$ or $\mathcal{M}_{\rm mix}\subseteq\mathcal{C}\subseteq\mathcal{P}$ (in particular, the finite or countable discrete entropic region with finite joint entropy, nonnegative combinations of linear ranks, matroid ranks, or both, or the polymatroid cone $\mathcal{P}$). Then the following four statements are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The feasibility inequalities~\eqref{eq:shannon-feasible} hold.
+\item $\inf_{G\in\mathcal{C}}\max_{S\subseteq\{D,A,P\}}\abs{G(S)-F(S)} = \jump/4$ (equivalently, $\jump/4$ is attained in $\mathcal{C}$).
+\item $\inf_{G\in\mathcal{C}}\max_{(S,q)\in\mathcal{E}}\abs{\mathrm{fee}_G(S,q)-\mathrm{fee}_F(S,q)} = \jump/2$ (equivalently, $\jump/2$ is attained in $\mathcal{C}$).
+\item A single four-term coverage function (normal polymatroid) $G\in\mathcal{H}_{\rm fin}\cap\mathcal{M}_{\rm mix}\subseteq\mathcal{C}$, realized by four mutually independent finite discrete sources, attains all three minimax optima simultaneously:
+\begin{align}
+ \min_{G\in\mathcal{C}}\; \max_{S\subseteq\{D,A,P\}} \abs{G(S)-F(S)} &\;=\; \frac{\jump}{4}, \label{eq:exact-dist-bill}\\
+ \min_{G\in\mathcal{C}}\; \max_{(S,q)\in\mathcal{E}} \abs{\mathrm{fee}_G(S,q)-\mathrm{fee}_F(S,q)} &\;=\; \frac{\jump}{2}, \label{eq:exact-dist-12}\\
+ \min_{q_{\rm late}\le q_{\rm early}}\; \max\bigl(\abs{q_{\rm early}-(p-d)},\,\abs{q_{\rm late}-(p-d+\jump)}\bigr) &\;=\; \frac{\jump}{2}. \label{eq:exact-dist-2}
+\end{align}
+\end{enumerate}
+Moreover, whenever~\eqref{eq:shannon-feasible} holds, the same minima~\eqref{eq:exact-dist-bill}--\eqref{eq:exact-dist-12} hold over the entire cone $\mathcal{S}$ of (possibly non-monotone) submodular functions, and $F\in\mathcal{H}_{\rm fin} \iff F\in\mathcal{S} \iff \jump=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), every $G\in\mathcal{S}$ satisfies $\mathrm{slack}(G)\ge 0$. Subtracting $\mathrm{slack}(F)=-\jump$ from~\eqref{eq:slack} yields
+\begin{align*}
+ \jump \;\le\; \mathrm{slack}(G)-\mathrm{slack}(F)
+ &\;\le\; \sum_{S\in\{\{A,D\},\{P,D\},\{D\},\{A,P,D\}\}} \abs{G(S)-F(S)}\\
+ &\;\le\; 4\max_{S\subseteq\{D,A,P\}} \abs{G(S)-F(S)},
+\end{align*}
+giving $\max_S\abs{G(S)-F(S)}\ge\jump/4$. Because every $G\in\mathcal{S}$ produces a decreasing quote pair $(\mathrm{fee}_G(\{D\},P),\,\mathrm{fee}_G(\{A,D\},P))$, \Cref{lem:abstract-obstruction}(ii) yields $\ge\jump/2$ for both the nested quote pair and $\mathcal{E}$, while setting $q_{\rm early}=q_{\rm late}=p-d+\jump/2$ achieves $\jump/2$ on the unconstrained decreasing pair for every $\jump\ge 0$.
+
+For~(ii), if $\jump\ge 0$ and~\eqref{eq:shannon-feasible} fails, then at least one of $\jump>2a$, $\jump>2d$, or $d-\jump/2>p$ holds, i.e., $L = \max\{\jump-a,\jump-d,d-p\} > \jump/2$. Let $G$ be any monotone set function ($G(S)\le G(S\cup\{q\})$ for every $(S,q)\in\mathcal{E}$). Then $\mathrm{fee}_G(S,q)\ge 0$, so
+\begin{align*}
+ F(S) - F(S\cup\{q\}) \;=\; -\mathrm{fee}_F(S,q)
+ &\;\le\; \mathrm{fee}_G(S,q) - \mathrm{fee}_F(S,q)\\
+ &\;\le\; \max_{(S',q')\in\mathcal{E}} \abs{\mathrm{fee}_G(S',q')-\mathrm{fee}_F(S',q')}.
+\end{align*}
+Evaluating the left-hand side on the three single-step edges $(\{D\},A)$, $(\{A\},D)$, and $(\{D\},P)$ gives $\jump-a$, $\jump-d$, and $d-p$, respectively, establishing the second inequality in~\eqref{eq:outside-gap}. By the triangle inequality, $\abs{\mathrm{fee}_G(S,q)-\mathrm{fee}_F(S,q)} \le 2\max_{S'}\abs{G(S')-F(S')}$ for every $(S,q)\in\mathcal{E}$, which immediately yields the first inequality $\max_S\abs{G(S)-F(S)}\ge L/2 > \jump/4$.
+
+For~(iii), the implications (d)$\Rightarrow$(b) and (d)$\Rightarrow$(c) are immediate, while (b)$\Rightarrow$(a) and (c)$\Rightarrow$(a) follow directly from~(ii) because every $G\in\mathcal{C}\subseteq\mathcal{P}$ is monotone and~\eqref{eq:outside-gap} separates any sequence in $\mathcal{C}$ strictly above $\jump/4$ and $\jump/2$ whenever~\eqref{eq:shannon-feasible} fails. (For instance, at $a=1/4, p=d=\jump=1$, we have $L=3/4$, so every monotone model incurs total-bill error $\ge 3/8$ and marginal error $\ge 3/4$, even though the unrestricted decreasing pair $(\tfrac{1}{2},\tfrac{1}{2})$ still matches the quote pair $(0,1)$ within $1/2$.)
+
+It remains to prove (a)$\Rightarrow$(d). Assume~\eqref{eq:shannon-feasible} and define the four-term coverage function (normal polymatroid)
+\begin{equation}\label{eq:optimal-shannon}
+ G(S) \;\coloneqq\; \Bigl(a-\frac{\jump}{2}\Bigr) I_A(S)
+ \;+\; \Bigl(p-d+\frac{\jump}{2}\Bigr) I_P(S)
+ \;+\; \Bigl(d-\frac{\jump}{2}\Bigr) I_{\{P,D\}}(S)
+ \;+\; \frac{\jump}{4}\, I_{\{A,P,D\}}(S).
+\end{equation}
+By~\eqref{eq:shannon-feasible}, all four weights $c_1=a-\jump/2$, $c_2=p-d+\jump/2$, $c_3=d-\jump/2$, and $c_4=\jump/4$ are nonnegative. For each $j\in\{1,2,3,4\}$, pick $m_j=\lceil e^{c_j}\rceil\ge 1$; since discrete Shannon entropy varies continuously on the $(m_j-1)$-simplex from $0$ (at a point mass) to $\log m_j\ge c_j$ (at the uniform law), the intermediate value theorem produces a finite discrete random variable $U_j$ with $\Hshannon(U_j)=c_j$ (note that the individual alphabets $m_j$ may exceed $4$; ``four'' counts the independent sources). Taking $U_1,U_2,U_3,U_4$ mutually independent and setting
+\[
+ X_A = (U_1,U_4), \qquad X_P = (U_2,U_3,U_4), \qquad X_D = (U_3,U_4)
+\]
+gives $\Hshannon(X_S)=G(S)$ for all $S\subseteq\{D,A,P\}$, so $G\in\mathcal{H}_{\rm fin}$. Likewise, each coverage indicator $I_T$ is the rank function of a one-dimensional subspace (respectively, a single non-loop element) supported on $T$, so $G\in\mathcal{M}_{\rm mix}$. Note also that any countable discrete joint distribution with finite joint entropy defines a polymatroid in $\mathcal{P}$ (verified in Lean by finite-support truncation), so the countable discrete entropic region satisfies $\mathcal{H}_{\rm fin}\subseteq\mathcal{H}_{\rm cnt}\subseteq\mathcal{P}$ and is covered by~(iii) as well.
+
+Evaluating $G(S)-F(S)$ across all eight subsets yields:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$S$ & $\emptyset$ & $\{D\}$ & $\{A\}$ & $\{P\}$ & $\{A,D\}$ & $\{P,D\}$ & $\{A,P\}$ & $\{A,P,D\}$ \\
+\midrule
+$G(S)-F(S)$ & $0$ & $-\jump/4$ & $-\jump/4$ & $+\jump/4$ & $+\jump/4$ & $+\jump/4$ & $-\jump/4$ & $-\jump/4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence $\max_{S}\abs{G(S)-F(S)} = \jump/4$, proving~\eqref{eq:exact-dist-bill}. Finally, for every first-time marginal query $(S,q)\in\mathcal{E}$, the triangle inequality gives
+\[
+ \abs{\mathrm{fee}_G(S,q)-\mathrm{fee}_F(S,q)}
+ \;\le\; \abs{G(S\cup\{q\})-F(S\cup\{q\})} + \abs{G(S)-F(S)}
+ \;\le\; \frac{\jump}{4} + \frac{\jump}{4} \;=\; \frac{\jump}{2},
+\]
+with equality on $(\{D\},P)$ and $(\{A,D\},P)$, simultaneously establishing~\eqref{eq:exact-dist-12} and~\eqref{eq:exact-dist-2}. Since $G\in\mathcal{H}_{\rm fin}\cap\mathcal{M}_{\rm mix}\subseteq\mathcal{P}\subseteq\mathcal{S}$ matches the lower bounds of~(i), the same minima also hold over all of~$\mathcal{S}$. Finally, when $\jump=0$ we have $G=F\in\mathcal{H}_{\rm fin}\subset\mathcal{S}$, whereas $F\in\mathcal{S}$ forces $\jump/4\le 0$ and hence $\jump=0$.
+\end{proof}
+
+Note that condition~\eqref{eq:shannon-feasible} holds automatically whenever $0\le\jump\le d\le\min(a,p)$; we verify in \Cref{sec:single-gate,sec:cutoff} that every single-gate and variable-height two-port bridge bill in this paper satisfies~\eqref{eq:shannon-feasible}. Thus the exact critical cutoff $\hc(s)$ and two-regime scaling law of \Cref{sec:cutoff,sec:scaling} determine precisely when the $\ell_\infty$ distance to the discrete entropic region and the polymatroid/submodular cones becomes positive, how it decays toward the boundary, and when it vanishes identically.
+
+\begin{remark}[Scope of the Classical Obstruction]\label{rem:exclusion-scope}
+\Cref{prop:classical-falls} and \Cref{thm:exact-distance} rule out approximating the eight-subset bill or its nested quotes within error $<\jump/4$ (respectively $<\jump/2$) by fixed-distribution averaged conditional entropies, fixed-representation rank increments, nonnegative combinations thereof, or any submodular set function. Three distinct relaxations are \emph{not} excluded: (1)~pointwise conditioned entropy $\Hshannon(X\mid Z=z_0,A=a_0)$ at a single realized outcome $(z_0,a_0)$; (2)~changing the underlying joint law or linear representation dynamically across histories; and (3)~explicitly non-submodular capacity functions such as~\eqref{eq:partial-bill} when the substitutability relation and credit $\jump$ are postulated externally rather than generated by underlying gates. Note also that the SAC lattice valuation~\eqref{eq:sac-valuation} governs probes on a \emph{single} port, whereas our obstruction compares distinct readings across interacting ports; the two facts are completely consistent.
+\end{remark}

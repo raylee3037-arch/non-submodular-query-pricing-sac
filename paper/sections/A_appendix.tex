@@ -1,0 +1,76 @@
+\clearpage
+\section{Master Declaration Index and Full Threshold Grid}\label{app:index}
+
+\subsection{Mapping from Paper Results to Lean~4 Declarations}\label{app:mapping}
+
+\Cref{tab:master-index} lists every main theorem, proposition, and lemma in the paper alongside its exact Lean~4 declaration(s) and explicit interface parameters.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{3pt}
+\caption{Master index from paper statements to machine-checked Lean~4 declarations.}\label{tab:master-index}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+Paper Result & Lean~4 Declarations & Explicit Interface Parameters \\
+\midrule
+\Cref{lem:abstract-obstruction} & \texttt{PartialBill.partial\_quote}, \texttt{partial\_slack}, \texttt{partial\_pair\_lower}; \texttt{Marginal.two\_orders}, \texttt{obstruction}, \texttt{slack\_eq}, \texttt{submodular\_falls}, \texttt{uniform\_error}; \texttt{FromGates.unique\_table} & None (unconditional) \\
+\Cref{prop:classical-falls} & \texttt{ClassicalPrices.atom\_bound}, \texttt{column\_bound}, \texttt{shannon\_falls}, \texttt{linear\_falls}, \texttt{rank\_falls}; \texttt{Marginal.mix\_falls}; \texttt{Experiments.exclude\_*} & None (unconditional; $\Hshannon(X\mid Z)<\infty$ / finite rank) \\
+\Cref{thm:exact-distance} & \texttt{PartialBill.domain\_sizes}, \texttt{partial\_lower}; \texttt{EntropyProduct.best\_entropy}; \texttt{RankCover.best\_rank\_mix}; \texttt{CountableEntropy.countable\_class}; \texttt{ExactDistance.exact\_distance}, \texttt{distance\_characterization}, \texttt{finite\_entropy\_iff\_zero}; \texttt{Distance.outside\_gap}, \texttt{approaching\_iff} & None (unconditional) \\
+\Cref{lem:single-bill} & \texttt{SingleGate.single\_legal}, \texttt{single\_sigma}, \texttt{single\_table} & \texttt{Narrow s}, \texttt{OneGate s} \\
+\Cref{thm:main-single}(ii), \ref{thm:single-gate} & \texttt{OneInterval.half\_gap}, \texttt{single\_strong}; \texttt{SingleGate.single\_gate\_half}; \texttt{PortDistance.single\_distance} & \texttt{Narrow s}, \texttt{OneGate s} \\
+\Cref{prop:one-interval} & \texttt{OneInterval.oscillation\_exact}, \texttt{allowed\_one\_jump}, \texttt{one\_underdetermined} & \texttt{Narrow s}, \texttt{OneGate s} \\
+\Cref{prop:forward-supply} & \texttt{Route.propagate\_line}, \texttt{route\_supply}, \texttt{route\_floor}; \texttt{Diagonal.debt\_free}; \texttt{Results.carry\_to\_second} & \texttt{Narrow s}, \texttt{Angular T} \\
+\Cref{lem:asym-ref} & \texttt{Reference.mass\_ratio}, \texttt{point\_for\_patch}, \texttt{reference\_bound} & \texttt{Narrow s}, \texttt{Fine D $\eta$}, \texttt{PairModel} \\
+\Cref{lem:patch-exchange} & \texttt{Transfer.patch\_exchange}, \texttt{local\_increment} & \texttt{Narrow s}, \texttt{Fine D $\eta$}, \texttt{Link} \\
+\Cref{prop:endpoint-advance} & \texttt{Mesh.mid\_region}, \texttt{row\_covers}; \texttt{Sweep.sweep\_bound}; \texttt{Endpoint.advance} & \texttt{Narrow s}, \texttt{Link} \\
+\Cref{thm:main-cutoff}, \ref{thm:cutoff-main} & \texttt{Critical.critical\_solves}; \texttt{Diagonal.two\_copy\_gap}, \texttt{cutoff}; \texttt{Bridge.jump\_iff}; \texttt{Results.price\_law}, \texttt{second\_cut}; \texttt{PortDistance.physical\_distance}, \texttt{partial\_bridge\_distance}, \texttt{physical\_exact\_iff}; \texttt{Distance.partial\_at\_five\_quarters} & \texttt{Narrow s}, \texttt{Angular T}, \texttt{DigitSite} \\
+\Cref{lem:upper-ceiling} & \texttt{CostCeiling.deficit\_ceiling}, \texttt{price\_middle}; \texttt{TwoSided.near\_jump\_cap}; \texttt{Scale.scale\_upper}; \texttt{Mirror.mirror\_cap}, \texttt{middle\_upper} & \texttt{Angular T} (+ \texttt{VerticalMasks} for $\tfrac{5}{4}s^2$) \\
+\Cref{lem:power-prop} & \texttt{Power.equal\_gate\_power}; \texttt{Slope.step\_power}; \texttt{ChainPower.independent\_power}; \texttt{TwoSided.uniform\_debt\_lower}; \texttt{Scale.scale\_lower} & \texttt{Narrow s}, \texttt{Angular T}, \texttt{FreshInputs} \\
+\Cref{lem:sharper-prop} & \texttt{Slice.precise\_reference}, \texttt{edge\_step}; \texttt{Ray.fresh\_slice}; \texttt{EdgeRates.second\_ok}, \texttt{third\_ok}, \texttt{fourth\_ok}; \texttt{Boundary.local\_diagonal}; \texttt{Sharpened.sharper\_jump} & \texttt{Narrow s} ($s\le 1/128$), \texttt{Angular T}, \texttt{FirstTests} \\
+\Cref{thm:main-scaling}(i), \ref{thm:scaling-law} & \texttt{Scale.amount\_on\_ports}, \texttt{boundary\_width}; \texttt{Sharpened.sharp\_scale}; \texttt{Results.price\_window} & \texttt{Angular T}, \texttt{FreshInputs} / \texttt{FirstTests} (+ \texttt{VerticalMasks} for $\tfrac{5}{4}s^2$) \\
+\Cref{thm:main-scaling}(ii), \ref{thm:at-cut} & \texttt{AtCut.debt\_lipschitz}, \texttt{flat\_at\_cut}, \texttt{no\_common\_quadratic} & \texttt{Narrow s}, \texttt{Angular T}, \texttt{FreshInputs} \\
+\Cref{prop:width} & \texttt{Width.inverse\_threshold}, \texttt{width\_test}, \texttt{shift\_second}, \texttt{sixth\_power} & \texttt{Narrow s}, \texttt{Angular T}, \texttt{FreshInputs} \\
+\Cref{prop:benchmarks}(i) & \texttt{Guarded.single\_exchange}; \texttt{LimitPrice.bracket\_limits}, \texttt{thin\_bracket}, \texttt{vanishes\_eventually} & \texttt{Angular T}, \texttt{DirectTrials} \\
+\Cref{prop:benchmarks}(ii) & \texttt{Contacts.Q\_contacts}; \texttt{Combined.Q\_SAC}; \texttt{PortDistance.Q\_distance\_iff}, \texttt{Q\_distance\_of\_order} & \texttt{Terms}, \texttt{Products}, \texttt{DigitSite} (+ digit order for exact dist.) \\
+\Cref{prop:benchmarks}(iii) & \texttt{Results.AC3\_interval}; \texttt{Payments.actual\_payment}, \texttt{actual\_ceiling}; \texttt{PortDistance.AC3\_distance} & \texttt{Angular}, \texttt{DirectTrials}, \texttt{VerticalMasks} \\
+\Cref{prop:benchmarks}(iv) & \texttt{Bridge.W5\_grid}; \texttt{Results.W5\_resolution}; \texttt{Payments.grid\_payment} & \texttt{Angular}, \texttt{FirstTests}, \texttt{VerticalMasks} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Benchmark III Rational Grid at \texorpdfstring{$s = 2^{-40}$}{s = 2\textasciicircum(-40)}}\label{app:grid}
+
+\Cref{tab:w5-grid} records the complete 33-point grid $h_i = i/16$ ($i=0,\dots,32$) for Benchmark~III ($s=2^{-40}$, $\hc(2^{-40}) \approx 5/4 + 1.32348898\times 10^{-23}$), generated in exact rational arithmetic by \texttt{price\_bounds.py {-}{-}w5} and certified qualitatively for all~$i$ by \texttt{Bridge.W5\_grid} and quantitatively at $i=20$ by \texttt{Results.W5\_resolution}. Endpoints are rounded outward to 12~significant digits; entries equal to~$0$ are mathematically exact.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Normalized second-return debt $\debt(h_i)/\unitK(2^{-40})$ across the 33-point grid $h_i=i/16$ ($s=2^{-40}$). Row $i=20$ ($h=5/4$) certifies the borderline limit height as strictly positive.}\label{tab:w5-grid}
+\begin{tabular}{@{}rrcr@{\hspace{0.55em}}|@{\hspace{0.55em}}rrcr@{}}
+\toprule
+$i$ & $h_i$ & Sign & $\debt(h_i)/\unitK$ Bracket & $i$ & $h_i$ & Sign & $\debt(h_i)/\unitK$ Bracket \\
+\midrule
+0  & $0$     & $>0$ & $[0.0781249999999,\, 0.156250000001]$ & 17 & $17/16$ & $>0$ & $[0.0117187499999,\, 0.0234375000001]$ \\
+1  & $1/16$  & $>0$ & $[0.0742187499999,\, 0.148437500001]$ & 18 & $9/8$   & $>0$ & $[0.00781249999999,\, 0.0156250000001]$ \\
+2  & $1/8$   & $>0$ & $[0.0703124999999,\, 0.140625000001]$ & 19 & $19/16$ & $>0$ & $[0.00390624999999,\, 0.00781250000001]$ \\
+3  & $3/16$  & $>0$ & $[0.0664062499999,\, 0.132812500001]$ & \textbf{20} & $\mathbf{5/4}$ & $\mathbf{>0}$ & $\mathbf{[3.24254800120\text{E-}69,\, 1.03397576570\text{E-}24]}$ \\
+4  & $1/4$   & $>0$ & $[0.0624999999999,\, 0.125000000001]$ & 21 & $21/16$ & $0$ & $0$ \\
+5  & $5/16$  & $>0$ & $[0.0585937499999,\, 0.117187500001]$ & 22 & $11/8$  & $0$ & $0$ \\
+6  & $3/8$   & $>0$ & $[0.0546874999999,\, 0.109375000001]$ & 23 & $23/16$ & $0$ & $0$ \\
+7  & $7/16$  & $>0$ & $[0.0507812499999,\, 0.101562500001]$ & 24 & $3/2$   & $0$ & $0$ \\
+8  & $1/2$   & $>0$ & $[0.0468749999999,\, 0.0937500000001]$ & 25 & $25/16$ & $0$ & $0$ \\
+9  & $9/16$  & $>0$ & $[0.0429687499999,\, 0.0859375000001]$ & 26 & $13/8$  & $0$ & $0$ \\
+10 & $5/8$   & $>0$ & $[0.0390624999999,\, 0.0781250000001]$ & 27 & $27/16$ & $0$ & $0$ \\
+11 & $11/16$ & $>0$ & $[0.0351562499999,\, 0.0703125000001]$ & 28 & $7/4$   & $0$ & $0$ \\
+12 & $3/4$   & $>0$ & $[0.0312499999999,\, 0.0625000000001]$ & 29 & $29/16$ & $0$ & $0$ \\
+13 & $13/16$ & $>0$ & $[0.0273437499999,\, 0.0546875000001]$ & 30 & $15/8$  & $0$ & $0$ \\
+14 & $7/8$   & $>0$ & $[0.0234374999999,\, 0.0468750000001]$ & 31 & $31/16$ & $0$ & $0$ \\
+15 & $15/16$ & $>0$ & $[0.0195312499999,\, 0.0390625000001]$ & 32 & $2$     & $0$ & $0$ \\
+16 & $1$     & $>0$ & $[0.0156249999999,\, 0.0312500000001]$ &    &         &     & \\
+\bottomrule
+\end{tabular}
+\end{table}

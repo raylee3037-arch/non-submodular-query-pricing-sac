@@ -1,0 +1,256 @@
+\section{Two-Regime Scaling, Quadratic Vanishing, and Quantitative Benchmarks}\label{sec:scaling}
+
+Having pinned down the exact qualitative boundary $h = \hc(s)$ in \Cref{thm:cutoff-main}, we now derive full quantitative two-sided scaling laws for the marginal jump $\jump(h,b) = \debt(h)-\debt(b)$ (and hence for the exact classical approximation distances $\jump/4$ and $\jump/2$ of \Cref{thm:exact-distance}) without assuming a closed-form price formula. We then deduce quadratic vanishing with zero derivative and no two-sided second-order expansion at $h=\hc(s)$, invert the cutoff with respect to sector width, and compute tight macroscopic brackets for three concrete benchmarks.
+
+\subsection{Two-Regime Scaling Bounds: Complete Derivation}\label{sec:scaling-law}
+
+Fix $0<s\le 1/16$, $e=s^2$, and $0\le h\le b\le 3$. Define the pure-data scaling functional
+\begin{equation}\label{eq:price-scale}
+ x \coloneqq \pospart{\hc(s)-h},
+ \qquad
+ \ell \coloneqq \min(b-h,\, x),
+ \qquad
+ \PhiScale(s,h,b) \coloneqq \ell\,\min\!\bigl(1,\, x/s^2\bigr).
+\end{equation}
+Here $\ell$ measures the portion of the bridge elevation $[h,b]$ lying strictly inside the charged region $[0,\hc(s))$. Recall from the narrow angular density bounds that $\frac{1}{2}s^3\log 2 \le \unitK(s) \le s^3\log 2$. We build the two-sided scaling theorem in three modular lemmas: upper ceilings, general four-gate power propagation, and refined subinterval aspect ratios for $s\le 1/128$.
+
+\begin{lemma}[Shortfall Ceilings, Convex Secant Cap, and Reflection-Symmetry Bound]\label{lem:upper-ceiling}
+Let $0<s\le 1/16$ and assume Interfaces~II--V(a).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Local shortfall ceiling:} For every $1\le h < \hc(s)$,
+\begin{equation}\label{eq:deficit-ceiling}
+ \debt(h) \;\le\; D(s,h)\,\min\!\Bigl(\unitK(s),\;\frac{3}{2}s\,D(s,h)\log 2\Bigr).
+\end{equation}
+\item \emph{Universal scaling upper bound:} For every $0\le h\le b\le 3$,
+\begin{equation}\label{eq:scale-upper}
+ \frac{\jump(h,b)}{\unitK(s)} \;\le\; \PhiScale(s,h,b).
+\end{equation}
+\item \emph{Limit-height ceilings at $h=5/4$:} Under Interfaces~II--V(a) alone, $\debt(5/4)/\unitK(s) < 2s^2$. Under the additional full angular shortfall integral~\eqref{eq:vertical-mask-int} (Interface~V(c)(c)), this sharpens to $\debt(5/4)/\unitK(s) < \frac{5}{4}s^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), by \Cref{prop:forward-supply}(i) with $\alpha=\gamma=0$, the final ledger supplies the affine beam $f_4(z) = \bigl(\tfrac{1}{4}-D\bigr) + \sigma_4 z$ on $[0,L]$ ($L=2s^2$) with $D=D(s,h)>0$ and $\sigma_4 \ge 1/3$. Set $k \coloneqq \min(s^2, \tfrac{3}{2}D)$. Everywhere on $[0,L]$, $f_4(z)+D \ge 1/4$, while for $z>2k$ we must have $\tfrac{3}{2}D\le s^2$ and hence $f_4(z) > \tfrac{1}{4}-D + \tfrac{1}{3}(3D) = \tfrac{1}{4}$. Applying the local rectangular mask cap (Interface~IV) on $[0,2k]$ (where $\omega([0,2k])\le sk\le \tfrac{3}{2}sD$) and on the full sector $[0,L]$ (where $\omega([0,L])\log 2 = \unitK(s)$) gives~\eqref{eq:deficit-ceiling}.
+
+For~(ii), if $h\ge\hc(s)$ then both sides of~\eqref{eq:scale-upper} vanish. Assume $h<\hc(s)$ and set $z=\min(b,\hc(s))$, so $\jump(h,b)=\jump(h,z)\le (z-h)\unitK(s)=\ell\unitK(s)$ by~\eqref{eq:chord-bracket}, establishing~\eqref{eq:scale-upper} whenever $x\ge s^2$. When $0<x\le s^2$, put $a = \hc(s)-2x \ge 1$ (since $\hc(s)>5/4$ and $2s^2\le 1/128$). Convexity of $\debt$ on $a < h \le z$ writes $h$ as $\frac{z-h}{z-a}a + \frac{h-a}{z-a}z$, yielding $(h-a)\jump(h,z) \le (z-h)\debt(a)$ after using $\debt(h)\ge 0$. Since $D(s,a) = v(1-u)(2x) \le \frac{13}{50}x$,~\eqref{eq:deficit-ceiling} gives $\debt(a) \le \frac{3}{2}(\frac{13}{50}x)^2 s\log 2 \le \frac{1}{8}x^2 s\log 2$. Dividing by $h-a=x$ yields $\jump(h,b) \le \frac{1}{8}\ell x s\log 2 \le \ell(x/s^2)\unitK(s)$ because $\frac{1}{2}s^3\log 2\le\unitK(s)$, completing~(ii).
+
+For~(iii), direct algebra from~\eqref{eq:hc-def} gives $D(s,5/4) = s^2(2-\frac{3}{2}s^2)/(1+s^2) \in (s^2, 2s^2)$, so~(i) immediately yields $\debt(5/4) \le D(s,5/4)\unitK(s) < 2s^2\unitK(s)$. When the full angular shortfall integral~\eqref{eq:vertical-mask-int} is available, let $S(y) = \pospart{t-(p+q(s^2+y/s))}$ ($q\ge 0$) and $w(y) = \frac{1}{2}(1+(-s+y)^2)^{-3/2}$ on $y\in[-s^3,s^3]$. Pairing $\pm y$ ($0\le y\le s^3$) gives $S(y)\le S(-y)$ and $0 < w(-y)\le w(y)$ (since $\abs{-s+y}\le s+y = \abs{-s-y}$). Whenever $t-p-qs^2\le u_0$ and $t-p\le 2u_0$ ($u_0\ge 0$), checking the three sign regimes of $S(\pm y)$ gives $S(-y)+S(y)\le 2u_0$. By the elementary rearrangement identity
+\begin{align*}
+ S(-y)w(-y) + S(y)w(y)
+ &= \frac{S(-y)+S(y)}{2}\bigl(w(-y)+w(y)\bigr) - \frac{S(-y)-S(y)}{2}\bigl(w(y)-w(-y)\bigr)\\
+ &\le u_0\bigl(w(-y)+w(y)\bigr),
+\end{align*}
+integrating over $y\in[0,s^3]$ yields $P.\mathrm{charge}([t]) \le u_0\unitK(s)$. At $h=5/4$ we have $p_3(5/4,0) = (1-s^2)/(1+s^2)$ and $\sigma_4 = \frac{3}{4}(1-s^2)/(1+s^2)$, so $t-p-\sigma_4 s^2 = D(s,5/4)-\sigma_4 s^2 = s^2(\frac{5}{4}-\frac{3}{4}s^2)/(1+s^2) \eqqcolon u_0$ satisfies $t-p = D(s,5/4)\le 2u_0$ and $u_0 < \frac{5}{4}s^2$, proving $\debt(5/4)/\unitK(s) < \frac{5}{4}s^2$.
+\end{proof}
+
+To prove the matching lower bound across all $0<s\le 1/16$, we propagate a uniform quadratic lower bound across an independent four-gate chain without constructing any limiting mesh: at gate~1 we compare against a single tilted ramp using fresh-leaf masks, and at gates~2--4 the positive slope slack between consecutive forward beams lets a single asymmetric patch step transmit the quadratic bound.
+
+Say a ledger $P$ satisfies $\mathrm{PriceAt}(P,p,A)$ if for every affine beam $t$ with $\abs{t'}\le 3$ and every $\delta$ with $0<\delta\le\min(s^2,A)$ and $t(0)\ge p+\delta$,
+\[
+ P.\mathrm{charge}([t]) \;\ge\; A\,\delta^2 s\log 2.
+\]
+
+\begin{lemma}[Gate-1 Ramp Power and Inductive Slope-Clearance Propagation]\label{lem:power-prop}
+Let $0<s\le 1/16$, and consider a gate link $P\times Y\to O$ (Interface~IV) with right floor $r$, offset $B$, and endpoint share $m_0 = 1-C/B$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Gate-1 base step:} For the equal-height outward gate ($p=r=3$) under fresh-leaf mask pricing (Interface~V(c)(a)), $\mathrm{PriceAt}(O,\, 3,\, A_1)$ holds with $A_1 = 2^{-22}$.
+\item \emph{Inductive slope-clearance step:} Suppose $P$ supplies an affine beam $(p,\sigma)$, satisfies $\mathrm{PriceAt}(P,p,A)$ with $0<A\le 1/2$, and the segment slope $m = (r-p)/B$ satisfies $\abs{m}\le 5/2$ and the slope margin $m+\frac{3}{10}\le \sigma$. Then for every beam $t$ with $\abs{t'}\le 3$ and every $0<\delta\le\min(s^2, A/512)$ with $t(0)\ge m_0 p + (1-m_0)r + \delta$,
+\begin{equation}\label{eq:step-power}
+ O.\mathrm{charge}([t]) \;\ge\; A'\,\delta^2 s\log 2,
+ \qquad
+ A' \;\coloneqq\; \frac{A}{2}\Bigl(\frac{A}{65536}\Bigr)^2.
+\end{equation}
+In particular, $\mathrm{PriceAt}(O,\, m_0 p+(1-m_0)r,\, A')$ holds (since $A'\le A/512$).
+\item \emph{Four-gate independent chain and convexity transfer:} Iterating~(i)--(ii) across the four gates of $R(z,w)$ ($1\le h\le 4/3$, $0\le b\le 1/8$) gives $A_1=2^{-22}$, $A_2=2^{-99}$, $A_3=2^{-330}$, and $A_4=2^{-1023}$ (with gate-4 radius $r_4 = A_3/512 = 2^{-339}$). Under fresh-leaf mask pricing, two-copy decoupling and convexity chords yield
+\begin{equation}\label{eq:scale-lower-general}
+ \frac{\jump(h,b)}{\unitK(s)} \;\ge\; 2^{-1373}\,\PhiScale(s,h,b)
+ \qquad (0\le h\le b\le 3).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), fix $0<\delta\le s^2$ and an output beam $t$ with $\abs{t'}\le 3$ and $t(0)\ge 3+\delta$. Set $\rho = \delta/64$, $k = \rho/1024 = \delta/65536$, and take the left-boundary patch $D=(k,k,\rho)$ (which is $\eta$-fine with $\eta=1/1024$). Define the constant target $g(x) = 3+\delta/2$ and the tilted comparison ramp $f(x) = 3 + \frac{\delta}{4k}x$. On $[0,L]$, $f(x)\ge 3 = g(x)-\delta/2$ everywhere, while for $x\ge 2k$ we have $f(x)\ge 3+\delta/2 = g(x)$; on $J_0$, $0\le C-z\le 2\rho$ and $\abs{t'}\le 3$ give $t(C-z)\ge t(0)-6\rho \ge 3+\delta-\frac{3}{32}\delta > g(z)$. Hence \Cref{lem:patch-exchange} with $\cL=[f]$ and $\Delta=\delta/2$ yields
+\begin{align*}
+ P.\mathrm{charge}([g,f]) - P.\mathrm{charge}([f])
+ &\;\le\; O.\mathrm{charge}([t]) + 96\cdot\frac{1}{1024}\cdot\frac{\delta}{2}\,(sk)\log 2\\
+ &\;=\; O.\mathrm{charge}([t]) + \frac{3}{64}\,\delta sk\log 2.
+\end{align*}
+On the other hand, on $[0,k]$ we have $\max(3,f(x)) \le 3+\delta/4 = g(x)-\delta/4$, so fresh-leaf mask pricing on $[0,k]$ (where $\omega([0,k])\ge s(k/2)/2 = sk/4$) gives
+\[
+ P.\mathrm{charge}([g,f]) - P.\mathrm{charge}([f]) \;\ge\; \frac{\delta}{4}\cdot\frac{sk}{4}\log 2 \;=\; \frac{1}{16}\,\delta sk\log 2.
+\]
+Subtracting the two inequalities leaves $O.\mathrm{charge}([t]) \ge (\frac{1}{16}-\frac{3}{64})\delta sk\log 2 = \frac{1}{64}\delta s(\frac{\delta}{65536})\log 2 = 2^{-22}\delta^2 s\log 2$.
+
+For~(ii), set $\eta = A/512\le 1/1024$, $\rho = \delta/64\le \eta/16$, $k = \eta\rho = A\delta/32768$, and take the left-boundary $\eta$-fine patch $D=(k,k,\rho)$. Define the test beam $g(x) \coloneqq p + \frac{k}{2} + (m+\frac{\delta}{8})x$ against the \emph{already-supplied} single beam $f(x) = p+\sigma x$ (so $P.\mathrm{charge}([f])=0$). Since $\delta\le s^2\le 1/256$ and $\sigma\ge m+\frac{3}{10}$, we have $\sigma - (m+\delta/8) \ge \frac{1}{4}$, so $f(x)\ge g(x)-\frac{k}{2}$ everywhere on $[0,L]$ and $f(x)\ge g(x)$ for all $x\ge 2k$. Using $\abs{m}\le 5/2$, $p+mB=r$, $p+mC = m_0 p+(1-m_0)r$, $\abs{y-B}\le 2\rho$ on $K_2$ (with $y\ge 1$), and $0\le C-z\le 2\rho$ on $J_0$ (with $z\le 2$), direct checks verify $g(y)\ge r$ on $K_2$ and $g(z)\le t(C-z)$ on $J_0$. Applying \Cref{lem:patch-exchange} with $\cL=[f]$ and $\Delta=k/2$, together with $P.\mathrm{charge}([g])\le P.\mathrm{charge}([g,f])$ and $\mathrm{PriceAt}(P,p,A)$ applied to $g$ at height step $k/2$ (note $\abs{g'}=\abs{m+\delta/8}\le 3$), yields
+\[
+ A\Bigl(\frac{k}{2}\Bigr)^2 s\log 2
+ \;\le\; P.\mathrm{charge}([g])
+ \;\le\; O.\mathrm{charge}([t]) + 96\eta\Bigl(\frac{k}{2}\Bigr)(sk)\log 2.
+\]
+Since $96\eta\cdot\frac{1}{2} = \frac{48}{512}A < \frac{A}{8} = \frac{1}{2}\cdot\frac{A}{4}$, moving the error term to the left yields
+\[
+ O.\mathrm{charge}([t]) \;\ge\; \frac{A}{2}\Bigl(\frac{k}{2}\Bigr)^2 s\log 2
+ \;=\; \frac{A}{2}\Bigl(\frac{A}{65536}\Bigr)^2 \delta^2 s\log 2,
+\]
+proving~\eqref{eq:step-power}.
+
+For~(iii), along the independent chain $R(z,w)$ with $1\le h\le 4/3$ and $0\le b\le 1/8$, the forward beams of \Cref{prop:forward-supply}(i) have supplied slopes $\sigma_1=0$, $\sigma_2=-m_2\in[2,5/2]$, and $\sigma_3=-m_3\in[-1/3,0]$, while the gate segment slopes satisfy $m_2\in[-5/2,-2]$, $m_3\in[0,1/3]$, and $m_4\in[-1,-16/25]$. Hence every gate~2--4 obeys $\abs{m_j}\le 5/2$ and $m_j+\frac{3}{10}\le \sigma_{j-1}$. Iterating~\eqref{eq:step-power} from $A_1=2^{-22}$ gives $A_2 = 2^{-99}$, $A_3 = 2^{-330}$, $A_4 = 2^{-1023}$, and gate-4 radius $r_4 = A_3/512 = 2^{-339}$.
+
+Now take any $0\le h < \hc(s)$ with $x = \hc(s)-h$ and put $w = \min(x,s^2)$, $y = r_4 w = 2^{-339}\min(x,s^2)$, and $h' = \hc(s)-y\ge 1$. At $h'$, the independent deficit in~\eqref{eq:independent-deficit} satisfies $(1-uv)D(s,h')\ge \frac{1}{2}D(s,h')\ge y/32$, so applying gate~4 at $\delta=y/32\le\min(s^2,r_4)$ and two-copy decoupling~\eqref{eq:two-copy-gap} gives
+\[
+ 2\debt(h') \;\ge\; A_4\Bigl(\frac{y}{32}\Bigr)^2 s\log 2
+ \implies
+ \debt(\hc(s)-y) \;\ge\; \frac{A_4}{2048}\,y^2 s\log 2.
+\]
+By the convexity chord~\eqref{eq:debt-chord} from $h$ to $h'=\hc(s)-y$, we have $\debt(h)\ge \frac{x}{y}\debt(\hc(s)-y) \ge \frac{A_4 r_4}{2048}\,x\min(x,s^2)\,s\log 2 = 2^{-1373}\,x\min(x,s^2)\,s\log 2$ (as $2^{-1023}\cdot 2^{-339}\cdot 2^{-11} = 2^{-1373}$). Finally, multiplying by $\ell/x = (\min(b,\hc(s))-h)/(\hc(s)-h)$ via~\eqref{eq:chord-bracket} and using $\unitK(s)\le s^3\log 2$ yields~\eqref{eq:scale-lower-general}.
+\end{proof}
+
+When $s\le 1/128$ and subinterval first-gate tests (Interface~V(c)(b)) are available, we can avoid the recursive squaring of $A$ altogether by tightening the asymmetric patch loss ratio and solving for a single chain of four concrete telescoping lifts.
+
+\begin{lemma}[Refined Subinterval Aspect Ratios and Telescoping Lifts for $s\le 1/128$]\label{lem:sharper-prop}
+Let $0<s\le 1/128$, assume Interfaces~II--V(a) together with subinterval first-gate tests (Interface~V(c)(b)), and let $0\le h < b \le 3$ with $h<\hc(s)$ (equivalently $\PhiScale(s,h,b)>0$). Then
+\begin{equation}\label{eq:sharper-scale}
+ \frac{\jump(h,b)}{\unitK(s)} \;>\; \frac{245}{10^{49}}\,\ell\,\frac{\min(x,\,10s^2,\,10^{-17})}{s^2}
+ \;>\; \frac{\PhiScale(s,h,b)}{10^{60}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We summarize the three refinements over \Cref{lem:power-prop}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Relaxed gate-specific reference bound (without $\eta$-fineness):} Rather than requiring the restrictive $\eta$-fine condition $k/\rho\le 1/1024$ of \Cref{lem:asym-ref,lem:patch-exchange}, take \emph{any} valid subinterval patch $D=(X_0,k,\rho)$ with $0 < k \le \rho \le s^2$ and $K_1=[X_0-k,X_0+k]\subseteq [0,L]$ obeying only the gate-specific loss cap
+ \[
+  \mathrm{loss}_d(D) \;\coloneqq\; \frac{\gamma_d k}{\rho} + 140\rho \;\le\; 1,
+  \qquad
+  \gamma_{\rm go}=\frac{11}{10},\quad \gamma_{\rm back}=\frac{10}{3}.
+ \]
+ For $s\le 1/128$, the rescaled angular density lies within $1\%$ of $1/2$ across the four sectors, so $\omega(K_2)\ge\frac{99}{100}s\rho$ and $\omega(K_1)\le sk$. Because the patch weight satisfies $\lambda \ge 1-C/B$ (giving $\lambda\ge 6/25$ and $1-\lambda \le \frac{99}{100}\gamma_d\lambda$), we obtain $(1-\lambda)\omega(K_1)/\omega(K_2)\le \lambda\,\gamma_d k/\rho$, while $\rho\le s^2\le 1/16384$ bounds the equilibrium share log-oscillation directly by $\sigma\le 64\rho$. Since the supporting affine beam of \Cref{lem:asym-ref} requires only $0<k\le\rho\le s^2$ and $\Delta>0$, substituting these bounds into SAC Theorem~14.3 yields the relaxed reference bound
+ \[
+  M.\mathrm{cost}(g-\Delta,\,g,\,g) \;\ge\; \bigl(1-\mathrm{loss}_d(D)\bigr)\,\Delta\,\omega(K_1)\log 2.
+ \]
+ Combining with two-copy narrowing and difference-tap patch exchange (as in \Cref{lem:patch-exchange}, using $P.\mathrm{charge}([f])=0$ and $P.\mathrm{charge}([g])\le P.\mathrm{charge}([g,f])$) gives
+ \[
+  P.\mathrm{charge}([g]) \;\le\; O.\mathrm{charge}([t]) + \Bigl(\frac{\gamma_d k}{\rho} + 140\rho\Bigr)\Delta (sk)\log 2
+ \]
+ whenever $\Delta>0$, a supplied beam $f$ covers $g-\Delta$ on $K_1$ and $g$ on $[0,L]\setminus K_1$, the right-input clearance $r\le g(y)$ holds on $K_2$, and the output clearance $g(z)\le t(C-z)$ holds on $J_0$.
+\item \emph{Equal-width first-gate bound:} On gate~1 ($p=r=3$), Interface~V(c)(b) narrows both inputs to equal half-width $k\le s^2$, giving $\mathcal{H}\ge \frac{99}{100}sk$ and $\log 2 - 64k \ge \frac{99}{100}\log 2$, whence $O_1.\mathrm{charge}([t])\ge \frac{49}{50}\Delta(sk)\log 2$ whenever $t(0)\ge 3+\Delta+2k\abs{t'}$.
+\item \emph{Telescoping near-cutoff lifts:} For $h' < \hc(s)$ with $\hc(s)-h'\le 10^{-3}$, the guard height satisfies $g\le 10^{-3}$ and the gate slopes lock tightly into $m_2\in[-2.25,-2.24]$, $m_3\in[0.24,0.255]$, and $m_4\in[-0.76,-0.745]$. For any $0<\delta\le\min(s^2, 10^{-18}, (\hc(s)-h')/10)$, set the three telescoping lifts
+ \[
+  d_3 = 10^{-15}\delta,\qquad
+  d_2 = 6\times 10^{-5}\,d_3,\qquad
+  d_1 = 2.4\times 10^{-2}\,d_2,
+ \]
+ with beams $g_j(x) = p_j + d_j + (m_{j+1}+\beta_j)x$ ($\beta_1 = 0.4 d_2$, $\beta_2 = 0.2 d_3$, $\beta_3 = 0.42\delta$) and left-boundary patches $(k_2,\rho_2)=(\frac{5}{22}d_1,\,0.115 d_2)$, $(k_3,\rho_3)=(\frac{10}{39}d_2,\,0.68 d_3)$, and $(k_4,\rho_4)=(\frac{25}{24}d_3,\,0.35\delta)$. Notice that $k_2/\rho_2 \approx 0.04743 > 1/1024$ lies outside the $\eta$-fine regime of \Cref{lem:asym-ref}, which is precisely why the relaxed bound of step~(1) is needed. Direct rational arithmetic verifies $0 < k_j \le \rho_j \le s^2$, all right-input ($r\le g_j$ on $K_2$) and output ($g_j\le t\circ(C-\cdot)$ on $J_0$) clearance inequalities, and the three patch-loss caps $\mathrm{loss}_{d_j}(D_j) \le 0.15811$, $2.489\times 10^{-5}$, and $10^{-14}$ (all strictly below~$1$). Summing the three gate inequalities against the gate-1 lower bound $\frac{49}{50}(d_1/2)(s d_1/9)\log 2$ leaves a positive surplus strictly exceeding $\frac{49}{10^{46}}\delta^2 s\log 2$ on the independent chain $R(z,w)$.
+\end{enumerate}
+Two-copy decoupling~\eqref{eq:two-copy-gap} halves this constant to $\debt(h') > \frac{245}{10^{47}}\delta^2 s\log 2$. Setting $y = \min(x, 10s^2, 10^{-17})$, $h'=\hc(s)-y$, and $\delta = y/10$, then transporting to arbitrary $(h,b)$ via the two convexity chords~\eqref{eq:debt-chord} and~\eqref{eq:chord-bracket} (with $\unitK(s)\le s^3\log 2$) yields the first inequality in~\eqref{eq:sharper-scale}. Finally, since $s^2\le 1/16384$, we have $\min(x,s^2)/10^{13}\le \min(x,10s^2,10^{-17})$, and $\frac{245}{10^{49}}\cdot 10^{-13} > 10^{-60}$ yields the second inequality whenever $\PhiScale(s,h,b)>0$.
+\end{proof}
+
+Combining \Cref{lem:upper-ceiling,lem:power-prop,lem:sharper-prop} establishes the complete two-regime scaling law:
+
+\begin{theorem}[Two-Regime Scaling Law]\label{thm:scaling-law}
+Let $0<s\le 1/16$, assume Interfaces~II--V(a), and let $0\le h\le b\le 3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{General two-sided bound:} Under fresh-leaf mask pricing (Interface~V(c)(a)),
+\begin{equation}\label{eq:two-sided-scale}
+ 2^{-1373}\,\PhiScale(s,h,b) \;\le\; \frac{\jump(h,b)}{\unitK(s)} \;\le\; \PhiScale(s,h,b).
+\end{equation}
+For $s\le 1/128$ and $\PhiScale(s,h,b)>0$, under subinterval first-gate tests (Interface~V(c)(b)),~\eqref{eq:sharper-scale} holds.
+\item \textbf{Full-bridge regimes ($b\ge\hc(s)$, so $\ell=x$):}
+\begin{equation}\label{eq:regimes}
+ \frac{\jump(h,b)}{\unitK(s)} = \frac{\debt(h)}{\unitK(s)} =
+ \begin{cases}
+  0, & h\ge \hc(s),\\
+  \Theta\bigl((\hc(s)-h)^2/s^2\bigr), & 0 < \hc(s)-h \le s^2,\\
+  \Theta(\hc(s)-h), & \hc(s)-h \ge s^2.
+ \end{cases}
+\end{equation}
+\item \textbf{Limit-height scaling at $h=5/4$:} Because $16s^2 < \hc(s)-5/4 < 17s^2$, the height $h=5/4$ lies deep inside the linear regime (more than $15s^2$ below $\hc(s)-s^2$). Under fresh-leaf masks, $16\cdot 2^{-1373}s^2 < \debt(5/4)/\unitK(s) < 2s^2$ (and $< \frac{5}{4}s^2$ when the full shortfall integral~\eqref{eq:vertical-mask-int} is also assumed). Thus for a full bridge at $h=5/4$, the normalized rise is $\Theta(s^2)$ and the unnormalized fee is $\debt(5/4) = \Theta(s^5)$.
+\end{enumerate}
+\end{theorem}
+
+We emphasize that the constants $2^{-1373}$ and $10^{-60}$ in \Cref{thm:scaling-law} are conservative qualitative prefactors designed to lock down exact scaling exponents across the entire parameter domain without manual tuning; practical numerical intervals in the macroscopic range $0.037\unitK$--$0.484\unitK$ are proved separately in \Cref{sec:scaling-benchmarks}.
+
+\subsection{Quadratic Vanishing and Absence of a Two-Sided Second-Order Expansion}\label{sec:scaling-regularity}
+
+Remarkably, the two-sided quadratic bracket~\eqref{eq:two-sided-scale} alone suffices to determine the exact first-order differentiability and second-order non-smoothness of $\debt$ right at the cutoff $h = \hc(s)$, without knowing any closed-form expression for $\debt(h)$.
+
+\begin{theorem}[Quadratic Vanishing at the Critical Cutoff]\label{thm:at-cut}
+Let $0<s\le 1/16$ and assume Interfaces~II--V(a) together with fresh-leaf mask pricing (Interface~V(c)(a)). Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\debt$ is $\unitK(s)$-Lipschitz on $[0,\infty)$ and strictly decreasing on $[0,\hc(s)]$.
+\item $\debt$ is differentiable at $h=\hc(s)$ with exact first derivative $\debt'(\hc(s)) = 0$.
+\item The second-order difference quotient $\debt(h)/(h-\hc(s))^2$ admits \textbf{no} two-sided limit as $h\to\hc(s)$ ($h\ne\hc(s)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows directly from \Cref{thm:cutoff-main} and $\jump\le (b-h)\unitK(s)$. For~(ii), on the right ($h>\hc(s)$), $\debt(h)=0$ so the right difference quotient is identically~$0$. On the left ($0 < \hc(s)-h < s^2$), \Cref{thm:scaling-law}(i) gives $0\le \debt(h) \le (\unitK(s)/s^2)(\hc(s)-h)^2$, so dividing by $h-\hc(s)<0$ traps the left difference quotient between $(\unitK(s)/s^2)(h-\hc(s))$ and~$0$, forcing left derivative~$0$ as $h\uparrow\hc(s)$. For~(iii), suppose for contradiction that $\debt(h)/(h-\hc(s))^2 \to q$ as $h\to\hc(s)$ ($h\ne\hc(s)$). Passing to the right limit forces $q=0$ since $\debt\equiv 0$ on $(\hc(s),\infty)$. Passing to the left limit on $\hc(s)-s^2 < h < \hc(s)$, however, \Cref{thm:scaling-law}(i) gives $\debt(h)/(h-\hc(s))^2 \ge 2^{-1373}\unitK(s)/s^2 > 0$, forcing $q \ge 2^{-1373}\unitK(s)/s^2 > 0$, a contradiction.
+\end{proof}
+
+\begin{remark}[Why Continuous Differentiability on a Neighborhood Is Not Claimed]\label{rem:not-c1}
+\Cref{thm:at-cut} establishes pointwise differentiability $\debt'(\hc(s))=0$ together with quadratic vanishing and absence of a two-sided second-order expansion, but does \emph{not} assert $C^1$ regularity on a neighborhood of $\hc(s)$. Indeed, convexity plus two-sided quadratic vanishing at a point does not imply differentiability in a neighborhood: connecting the points $(2^{-n}, 4^{-n})$ ($n\ge 0$) by affine segments on $(0,1]$ and setting $f(x)=0$ for $x\le 0$ produces a convex function whose chords lie above $x^2$, satisfying the exact bracket $x^2\le f(x)\le \frac{9}{8}x^2$ on $[0,1]$ (attaining $\frac{9}{8}$ at $x=\frac{2}{3}\cdot 2^{-n}$) with $f'(0)=0$ and no two-sided quadratic limit at~$0$, yet failing to be differentiable at infinitely many points $2^{-n}\downarrow 0$. Whether $\debt$ is actually $C^1$ on an open neighborhood of $\hc(s)$ remains open.
+\end{remark}
+
+\subsection{Inverse Width Test and Sixth-Power Normalized Residual}\label{sec:scaling-width}
+
+Holding $h$ fixed and varying the angular scale $s\in(0,1/16]$ yields a sharp inverse threshold and reveals the sensitivity of the quadratic window to higher-order terms in $\hc(s)$.
+
+\begin{proposition}[Inverse Width Criterion and $\Theta(s^6)$ Normalized / $\Theta(s^9)$ Unnormalized Residual]\label{prop:width}
+Let $0<s\le 1/16$, assume Interfaces~II--V(a), and let $0\le h\le b\le 3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $h\in[5/4, 4/3]$, set $y = h - 5/4$ and
+\begin{equation}\label{eq:ebreak}
+ \ebreak(h) \;\coloneqq\; \frac{2y}{16+4y + \sqrt{(16+4y)^2 - 48(1-y)y}}.
+\end{equation}
+Then strict price rise occurs ($\jump(h,b)>0$) if and only if $h<b$ and $s^2 > \ebreak(h)$, and $\jump(h,b)=0$ if and only if $b=h$ or $s^2\le \ebreak(h)$. Moreover, for $h\le 5/4$ every narrow width $s\in(0,1/16]$ rises strictly whenever $b>h$, whereas for $h\ge \hc(1/16) = 84709/64500 \approx 1.313318$ no narrow width rises.
+\item Let $h_1(s) \coloneqq \frac{5}{4} + 16s^2$ be the first-order expansion of $\hc(s)$. Then
+\[
+ \hc(s) - h_1(s) = s^4\,\frac{52 + 192s^2}{(1-6s^2)(1+2s^2)} \in (52s^4,\, 54s^4),
+ \qquad
+ \lim_{s\downarrow 0}\frac{\hc(s)-h_1(s)}{s^4} = 52.
+\]
+Because this residual is strictly positive and smaller than $s^2$, $h_1(s)$ lies strictly inside the quadratic window $(\hc(s)-s^2, \hc(s))$ of \Cref{thm:scaling-law}. Hence for every full bridge $b\ge\hc(s)$ under fresh-leaf mask pricing,
+\begin{equation}\label{eq:sixth-power}
+ 2^{-1373}\cdot 52^2 s^6 \;<\; \frac{\jump(h_1(s),b)}{\unitK(s)} \;<\; 54^2 s^6,
+\end{equation}
+so the normalized rise scales as $\Theta(s^6)$ while the unnormalized rise scales as $\jump(h_1(s),b) = \Theta(s^9)$ (since $\unitK(s)=\Theta(s^3)$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearing denominators in $\hc(s) - (5/4+y) = 0$ produces the quadratic equation $12(1-y)e^2 - (16+4y)e + y = 0$ in $e=s^2$, whose unique root in $[0,1/48]$ is the rationalized formula~\eqref{eq:ebreak}; factoring against $\ebreak(h)$ yields $h<\hc(s)\iff \ebreak(h)<s^2$, establishing~(i). Part~(ii) follows by subtracting $h_1(s)$ from~\eqref{eq:hc-def}, checking $s^4(52+192s^2)/((1-6s^2)(1+2s^2)) < s^2$ on $s\le 1/16$, and substituting $x = \hc(s)-h_1(s)$ into~\eqref{eq:two-sided-scale}.
+\end{proof}
+
+\input{figures/fig2_phase_transition}
+
+\subsection{Tight Quantitative Benchmarks via Last-Gate Swap}\label{sec:scaling-benchmarks}
+
+Away from the cutoff, we avoid the factor-of-$2$ loss of two-copy decoupling altogether by replacing only the left input of the \emph{final} gate (Interface~V(b)). Let $P(w) = \Gamma_J(F(\bar x,\bar y,w), a)$ denote the third-gate output (supplied at scalar height $p$), introduce a fresh $J$-input $\at{E}{p}$, and compare against the final-gate reference $R = \at{\Gamma_X(E,w)}{(1/4)}$. When $M_3$ covers the final-gate difference, reading $\at{(P(w)-E)}{M_3}$ after the real output costs at most $(M_3-p)\omega(J)\log 2$. In the opposite order, introducing a fresh $\at{z}{z_0}$ tuned so $\Gamma_X(E,z)$ is supplied at~$1/4$, applying the triangular shift $w\mapsto w+z$, excising $\Gamma_X(E,z)$, and decoupling $(E,w)$ preserves the independent three-gate chain $\at{P(z)}{M_3}$:
+\begin{equation}\label{eq:last-gate-swap}
+ c(R) + c\bigl(\at{P(z)}{M_3}\bigr) \;\le\; \debt(h) + s^3(M_3-p)\log 2.
+\end{equation}
+Combining~\eqref{eq:last-gate-swap} with full-sector independent chain lower bounds and the reflection-symmetry upper cap of \Cref{lem:upper-ceiling}(iii) yields both a uniform small-$s$ bracket and sharp numerical intervals for three concrete benchmarks.
+
+\begin{proposition}[Small-Width Limit Bracket and Three Concrete Benchmarks]\label{prop:benchmarks}
+Assume Interfaces~II--V(a), together with the stated quantitative witnesses for each item:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Uniform $s\downarrow 0$ bracket:} Under last-gate swap trials (Interface~V(b)), for any fixed $0\le h < 5/4$ and $\varepsilon>0$, for all sufficiently small $s>0$,
+\begin{equation}\label{eq:thin-bracket}
+ \frac{5/4 - h}{16} - \varepsilon \;<\; \frac{\debt(h)}{\unitK(s)} \;<\; \frac{5/4 - h}{8} + \varepsilon,
+\end{equation}
+without assuming $\debt(h)/\unitK(s)$ converges as $s\downarrow 0$. Conversely, for any fixed $h>5/4$, $\debt(h)=0$ identically for all sufficiently small $s>0$.
+\item \textbf{Benchmark~I (Two-gate cross-contact, $s=1/16$, $\beta\in\{1/4, 19/64\}$):} With $(h,b)=(0,3)$ on the first mod-4 return ($A = \at{(x\bmod 4)}{(1/4)}$ at standalone fee $\unitK/4$, $P$ the outer port bridge at height~$3$, $D$ the held first return), $\mathrm{quote} = (3\unitK-z,\, 3\unitK)$ satisfies $z > 0.0253\unitK$, giving lower bounds $> 0.006325\unitK$ on total bills and $> 0.01265\unitK$ on marginal queries. By \Cref{thm:exact-distance}, simultaneous exact attainment of $(z/4,\, z/2)$ holds if and only if $z\le\unitK/2$; assuming the digit-column monotonicity rule (raising the first digit from $0$ to $1/4$ with held item and second digit fixed does not decrease total cost, as in Interface~V(a)) implies $z\le\unitK/4\le\unitK/2$ and certifies exact classical distance $z/4 > 0.006325\unitK$ on total bills and $z/2 > 0.01265\unitK$ on marginal queries.
+\item \textbf{Benchmark~II (Four-gate bridge, $s=1/128$, $h=5/8$, $b=21/8$):} Under last-gate swap trials and the full shortfall integral~\eqref{eq:vertical-mask-int}, $\hc(1/128) = \frac{335724517}{268369908}\approx 1.25097676 < 21/8$, the target query height is $H(1/128) = \frac{1409335305}{67076099}$, and $\mathrm{quote} = (r-\delta_2,\, r)$ satisfies
+\[
+ 0.03690393 \;<\; \frac{\delta_2}{\unitK(1/128)} \;<\; 0.07819271
+ \qquad\text{(exact rational ceiling } \tfrac{2751161053211}{35184372088832}\text{)},
+\]
+forcing exact classical $\ell_\infty$ distance $> 0.00922598\unitK(1/128)$ on total bills and $> 0.018451965\unitK(1/128)$ on marginal queries.
+\item \textbf{Benchmark~III (Ultra-narrow threshold separation, $s=2^{-40}$, grid $h_i=i/16$):} Here $\hc(2^{-40}) = \frac{5}{4} + 1.32348898\ldots\times 10^{-23} \in (5/4, 21/16)$. Across the 33-point grid $i=0,\dots,32$, the first return is always supplied, while the second return is strictly positive if and only if $i\le 20$ and identically zero for $i\ge 21$ (using Interfaces~II--V(a) alone). Under subinterval first-gate tests and~\eqref{eq:vertical-mask-int}, the borderline limit height $i=20$ ($h=5/4$, where naive gate-by-gate scalar bounds stall) is certified strictly positive with explicit bracket
+\[
+ 3.2\times 10^{-69} \;<\; \frac{\debt(5/4)}{\unitK(2^{-40})} \;<\; 1.034\times 10^{-24}.
+\]
+(The full 33-row rational grid is tabulated in \Cref{app:grid}.)
+\end{enumerate}
+\end{proposition}

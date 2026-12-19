@@ -1,0 +1,268 @@
+\section{Repeated-Variable Four-Gate Chain and Exact Critical Threshold}\label{sec:cutoff}
+
+While the single-gate example of \Cref{sec:single-gate} already produces a macroscopic jump, the core mathematical challenge arises in multi-gate circuits where a variable $w$ is \emph{reused} across multiple gates and a variable-height bridge raises an outer input from height $h$ to height $b$. In this section we prove our central structural result (\Cref{thm:main-cutoff}): the exact closed-form critical height $\hc(s)$ separating strict non-submodularity from zero jump, using simultaneous endpoint alignment for forward supply, an asymmetric-patch finite-mesh reverse induction for independent chains, and a two-copy guard cancellation to decouple the repeated variable~$w$.
+
+\subsection{Mod-4 Return Reduction and Two-Port Bridge Bill}\label{sec:cutoff-setup}
+
+Fix $0<s\le 1/16$ and set $e = s^2 \le 1/256$. Consider the four-sector rescaled binary geometry with common sector half-width $s^3$ and centers $-s$ (slot~$X$), $+s$ (slot~$Y$), $0$ (slot~$J$), and $-4s/3$ (slot~$W$), so the outward multiplication gate $\Gamma_J\colon X\times Y\to J$ has center share $1/2$ and the returning gate $\Gamma_X\colon J\times W\to X$ has center share $1/4$. Define one return cycle by $F(v,y,w) \coloneqq \Gamma_X(\Gamma_J(v,y),w)$.
+
+In the two-port folded window system of Interface~II (\Cref{sec:sac-realizability}), two outer pairs carry half-period profiles $F_0=(3,0)$, $F_1=(0,3)$ and $G_0=(h,b)$, $G_1=(b,h)$ with $0\le h\le b\le 3$, where attaching the bridge connects the two ports and elevates the effective outer second-digit height from $h$ to~$b$. Let $R(y)$ denote the incremental cost of reading the independent outer second digit $a$ to height $y$ together with any remaining held items (using the two-coordinate digit site~\eqref{eq:digit-site}). Applying the single-port meet-witness identity twice without the bridge gives
+\[
+ \ell(F_0\vee G_0) + \ell(F_1\vee G_1) = \frac{3+b}{2}\unitK + \frac{b+3}{2}\unitK = (3+b)\unitK,
+ \qquad
+ (F_0\wedge G_0)\vee(F_1\wedge G_1) = (h,h),
+\]
+whereas with the bridge attached, triangular reindexing ($3\unitK$) plus join regrouping ($F_0\vee F_1=(3,3)$, $G_0\vee G_1=(b,b)$, whose join has length $3\unitK$ and meet is $(b,b)$) yields
+\begin{equation}\label{eq:two-port-bridge}
+ C_{\rm unbridged} = (3+b)\unitK + R(h),
+ \qquad
+ C_{\rm bridged} = 6\unitK + R(b).
+\end{equation}
+For the mod-4 variables $x = \widetilde{\bar x} + 2\widetilde{\xi}_X$ (with $\at{\bar x}{a_{\rm query}}$, $\at{\xi_X}{(1/4)}$), $y = \widetilde{\bar y} + 2\widetilde{a}$ (with $\at{\bar y}{3}$, $\at{a}{h}$), and $w$ at floor~$0$, the first return is already supplied at height~$1/4$ for all $h\ge 0$. Expanding the second return $\mathrm{secondReturn}(a_{\rm query}, h) = F(F(x,y,w),y,w)$ by right-factor bi-additivity shows that the $\widetilde{\bar y}$-summand is supplied at height~$1/4$ and cancels, leaving by modulo-2 injection (Interface~III) the purely binary four-gate term with repeated variable $w$:
+\begin{equation}\label{eq:Q-repeated}
+ Q(w) \;\coloneqq\; F\bigl(F(\bar x,\bar y,w),\, a,\, w\bigr),
+ \qquad
+ \at{\bar x}{3},\quad \at{\bar y}{3},\quad \at{a}{h},\quad \at{w}{0},
+\end{equation}
+whose increment at height~$1/4$ we denote by $\debt(h) \coloneqq c(\at{Q(w)}{(1/4)})$. Define the target query height
+\begin{equation}\label{eq:query-height}
+ H(s) \coloneqq \frac{3 - 3(1-u_-)v}{u_- v},
+ \qquad
+ u_- \coloneqq \frac{1}{2}-e,
+ \qquad
+ v \coloneqq \frac{1}{4}-\frac{3}{2}e,
+ \qquad
+ r(s) \coloneqq \bigl(H(s)-3\bigr)\unitK(s).
+\end{equation}
+Raising $\bar x$ from height~$3$ to $H(s)$ supplies the second return at height~$1/4$ for every $h\ge 0$. Taking $A$ to be the bridge, $P$ to be the first-time query $\at{\bar x}{H(s)}$, and $D$ to be the held second return at height~$1/4$, substituting~\eqref{eq:digit-site} into~\eqref{eq:two-port-bridge} and subtracting the unbridged empty-query background gives the eight-subset variable-height bridge bill $F_{h,b}$:
+\begin{equation}\label{eq:bridge-bill-form}
+ F_{h,b}(S) = (3-h)\unitK(s)\,I_A(S) + r(s)\,I_P(S) + I_D(S)\bigl(1-I_P(S)\bigr)\bigl(\debt(h) - \jump(h,b)\,I_A(S)\bigr),
+\end{equation}
+where $\jump(h,b)\coloneqq \debt(h)-\debt(b)$. Comparing with~\eqref{eq:partial-bill}, $F_{h,b}$ is an exact partial-bridge bill $F_{a,p,d,\jump}$ with $a=(3-h)\unitK(s)$, $p=r(s)$, $d=\debt(h)$, and $\jump=\jump(h,b)$, yielding quote pair
+\begin{equation}\label{eq:bridge-quotes}
+\begin{aligned}
+ c_{\rm early} &= r(s) - \debt(h),
+ &\qquad
+ c_{\rm late} &= r(s) - \debt(b),\\
+ c_{\rm late} - c_{\rm early} &= \jump(h,b),
+ &\qquad
+ \mathrm{slack}(F_{h,b}) &= -\jump(h,b).
+\end{aligned}
+\end{equation}
+Moreover, passing constant floor~$0$ through all four gates and applying the full-sector mask cap at height~$1/4$ yields $\debt(h)\le \unitK(s)/4$, while $u_- v < 1/8$ implies $H(s) > 18$ and hence $r(s) > 15\unitK(s)$.
+
+\subsection{Simultaneous Endpoint Alignment and Forward Sufficiency}\label{sec:cutoff-forward}
+
+Naive gate-by-gate scalar lower bounds stall at $h=5/4$ because taking worst-case equilibria independently at each gate discards the geometric constraint that gate~3's output endpoint is the \emph{same} angular point entering gate~4. Rescale signed angular coordinates by $1/s$, placing the four sector centers at $-1, 1, 0, -4/3$ with common half-width $e=s^2$ and local coordinate length $L=2e$. Measuring inward from the left endpoint on $X$ and from the right endpoint on $Y, J, W$, every local coordinate lies in $[0,L]$, with gate geometry
+\[
+ \text{Outward ($\Gamma_J$): } B_{\rm go} = 2+2e,\; y\mapsto B_{\rm go}-y,\; C = 1+2e,\; u \coloneqq 1 - \frac{C}{B_{\rm go}} = \frac{1}{2+2e};
+\]
+\[
+ \text{Return ($\Gamma_X$): } B_{\rm back} = \frac{4}{3},\; y\mapsto B_{\rm back}+y,\; C = 1+2e,\; v \coloneqq 1 - \frac{C}{B_{\rm back}} = \frac{1}{4}-\frac{3}{2}e,
+\]
+where $u$ and $v$ are the exact left-input shares at the aligned endpoints (see \Cref{fig:endpoint-mesh}(a)).
+
+Propagating endpoint temperatures across the four gates with general $W$-floors $\alpha,\gamma\in[0,1/8]$ in the inner and outer return gates gives
+\begin{align*}
+ p_1 &= 3,
+ &\qquad
+ p_2(\alpha) &= 3v + (1-v)\alpha,\\
+ p_3(h,\alpha) &= u\,p_2(\alpha) + (1-u)h,
+ &\qquad
+ p_4(s,h,\alpha,\gamma) &= v\,p_3(h,\alpha) + (1-v)\gamma.
+\end{align*}
+Setting $\alpha=\gamma=0$ and solving $p_4(s,h,0,0) = 1/4$ produces the exact critical height:
+\begin{equation}\label{eq:hc-def}
+\begin{aligned}
+ \hc(s) &\coloneqq \frac{1/(4v) - 3uv}{1-u}
+ = \frac{5}{4} + \frac{16s^2 - 12s^4}{(1-6s^2)(1+2s^2)},\\
+ 16s^2 &< \hc(s) - \frac{5}{4} < 17s^2,
+ \qquad
+ \lim_{s\downarrow 0}\frac{\hc(s)-5/4}{s^2} = 16.
+\end{aligned}
+\end{equation}
+In particular, $5/4$ is strictly the $s\downarrow 0$ limit: for every positive width $0<s\le 1/16$, $\hc(s)$ lies strictly in $(5/4, 4/3)$. Writing the endpoint temperature deficit $D(s,h) \coloneqq v(1-u)(\hc(s)-h)$, the four-gate height identity reads
+\begin{equation}\label{eq:four-height}
+ p_4(s,h,\alpha,\gamma) = \frac{1}{4} - D(s,h) + vu(1-v)\alpha + (1-v)\gamma.
+\end{equation}
+
+\begin{proposition}[Forward Beam Route and Supply at and above $\hc(s)$]\label{prop:forward-supply}
+Let $0<s\le 1/16$, $1\le h\le 4/3$, and $\alpha,\gamma\in[0,1/8]$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For any forward beam route of Interface~IV--V with $W$-floors $(\alpha,\gamma)$, the final output ledger supplies the affine beam $f_4(z) = p_4(s,h,\alpha,\gamma) + \sigma_4 z$ on $[0,L]$, where $\sigma_4 \coloneqq (p_3(h,\alpha)-\gamma)/B_{\rm back} \ge 1/3$.
+\item Consequently, for every $h\ge \hc(s)$, the binary remainder $Q(w)$ and the original mod-4 second return are both persistently supplied at height~$1/4$, and hence $\debt(h) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), we verify that at each gate $j\in\{1,2,3,4\}$ with input endpoint height $p$, supplied slope $\sigma$, and right floor $r_0$, the affine segment $f(x) = p + m x$ with $m=(r_0-p)/B$ satisfies $m\le\sigma$ (so $f(x)\le p+\sigma x$ on $[0,L]$) and $f(y)\le r_0$ on the right sector (requiring $p\le r_0$ for outward gates since $B_{\rm go}-y\le B_{\rm go}$, and $r_0\le p$ for return gates since $B_{\rm back}+y\ge B_{\rm back}$). By common-point beam transmission (Interface~IV(a)), flipping across $C-z$ then supplies the output beam $\bigl((1-\frac{C}{B})p + \frac{C}{B}r_0,\,-m\bigr)$ on $[0,L]$:
+\begin{itemize}
+\item \emph{Gate~1} ($\Gamma_J$, $p=3, r_0=3$): constant beam $(3,0)$ transmits to $(3,0)$.
+\item \emph{Gate~2} ($\Gamma_X$, $p=3, r_0=\alpha\le 1/8$): $m_2 = -(3-\alpha)/B_{\rm back} \le 0$ transmits to $\bigl(p_2(\alpha),\,(3-\alpha)/B_{\rm back}\bigr)$, where $p_2(\alpha)\in[18/25,7/8]$ and $(3-\alpha)/B_{\rm back} > 2 > 1/3$.
+\item \emph{Gate~3} ($\Gamma_J$, $p=p_2(\alpha), r_0=h\in[1,4/3]$): $p_2(\alpha)\le h$ and $m_3 = (h-p_2(\alpha))/B_{\rm go}\in[0,1/3]\le (3-\alpha)/B_{\rm back}$, transmitting to $\bigl(p_3(h,\alpha),\,-m_3\bigr)$ with $p_3(h,\alpha)\in[18/25,4/3]$.
+\item \emph{Gate~4} ($\Gamma_X$, $p=p_3(h,\alpha), r_0=\gamma\le 1/8$): $\gamma\le p_3(h,\alpha)$ and $\sigma_4 = (p_3(h,\alpha)-\gamma)/B_{\rm back} \ge \frac{18/25 - 1/8}{4/3} > 1/3 \ge m_3$, so $m_4 = -\sigma_4 \le -m_3$ transmits to $\bigl(p_4(s,h,\alpha,\gamma),\,\sigma_4\bigr)$ with $\sigma_4\ge 1/3$.
+\end{itemize}
+For~(ii), setting $\alpha=\gamma=0$ and lowering the third-gate floor from $h\ge\hc(s)$ to $\hc(s)$ yields $f_4(z) = \tfrac{1}{4} + \sigma_4 z \ge \tfrac{1}{4}$ on $[0,L]$, supplying the vertical tap at $1/4$ on $Q(w)$ and hence $\debt(h)=0$. Re-injecting into the mod-4 bi-additive expansion supplies the original mod-4 return directly without requiring any converse to ``supplied implies free.''
+\end{proof}
+
+\subsection{Asymmetric-Patch Endpoint Reverse Induction}\label{sec:cutoff-reverse}
+
+To prove the converse---that $\debt(h)>0$ whenever $h<\hc(s)$---we establish a strictness-propagation theorem on \emph{independent} right-leaf chains inside the fixed positive-width sectors. Unlike naive scalar bounds, this reverse induction works directly on affine temperature beams at the aligned endpoint $x=0$ and never assumes diminishing conditional cost.
+
+\input{figures/fig1_endpoint_mesh}
+
+Say a tap ledger $P$ on local interval $[0,L]$ satisfies $\mathrm{StrictAt}(P, p)$ if every affine test beam $a$ with $a(0)>p$ incurs strictly positive charge $P.\mathrm{charge}([a]) > 0$. On a fresh leaf at floor $r_0$, any beam with $a(0)>r_0$ exceeds $r_0$ on a nondegenerate subinterval $[0,2k]$, so $\mathrm{StrictAt}$ holds at the root.
+
+For a gate $d\in\{\mathrm{go},\mathrm{back}\}$ with right-input offset $B$ and output offset $C$, define an \emph{asymmetric patch} $D=(X_0,k,\rho)$ by placing a left subinterval $K_1 = [X_0-k, X_0+k]\subseteq [0,L]$, a right subinterval $K_2 = [Y_0-\rho, Y_0+\rho]$ centered at $Y_0 = B-\rho$ (outward) or $Y_0 = B+\rho$ (return), and an output center $Z_0 = C-\rho$. Put
+\[
+ \lambda \coloneqq \frac{Y_0-Z_0}{Y_0-X_0},
+ \qquad
+ k_Z \coloneqq \lambda k + (1-\lambda)\rho,
+ \qquad
+ J_0 \coloneqq [Z_0-k_Z,\, Z_0+k_Z].
+\]
+Say $D$ is \emph{$\eta$-fine} if $0<\eta\le 1/1024$, $0<\rho\le\min(e,\eta/16)$, and $0<k\le\eta\rho$. Because $X_0\in[0,L]$, $Y_0=B\pm\rho$, and $Z_0=C-\rho$ satisfy $Y_0-X_0\ge 1$ and $\lambda\in[1/8,7/8]$, we have $k_Z\le\rho$ and thus $J_0\subseteq[C-2\rho,C]\subseteq J$, so the weighted output subinterval stays strictly inside the full output sector with zero boundary penalty $\omega(J_0\setminus J)=0$.
+
+\begin{lemma}[Asymmetric Reference Tightness]\label{lem:asym-ref}
+Let $0<s\le 1/16$, let $D=(X_0,k,\rho)$ be an $\eta$-fine patch, and let $M$ be the restricted subinterval reference gate on $(K_1,K_2,J_0)$ (Interface~IV). For any affine beam $g$ and vertical step $\Delta>0$, writing $A = \omega(K_1)\log 2$,
+\begin{equation}\label{eq:asym-ref}
+ M.\mathrm{cost}(g-\Delta,\, g,\, g) \;\ge\; (1-96\eta)\,\Delta A.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Across the narrow geometry, the rescaled angular density lies in $[\frac{1}{4},\frac{1}{2}]$, so $\frac{1}{2}sk\le\omega(K_1)\le sk$ and $\frac{1}{2}s\rho\le\omega(K_2)\le s\rho$. Combined with $k\le\eta\rho$, this yields the key mass ratio $\omega(K_1)/\omega(K_2)\le 2\eta$. Define the supporting affine beam
+\[
+ f(u) \;\coloneqq\; g(u) - \Delta\left(\frac{Y_0-u}{Y_0-X_0} - \rho\right).
+\]
+Using $Y_0-X_0\ge 1$, $k\le\rho$, and $k_Z\le\rho$, we verify the three pointwise inequalities:
+\begin{itemize}
+\item On $K_1=[X_0-k,X_0+k]$: $Y_0-u\le (Y_0-X_0)+k \le (1+\rho)(Y_0-X_0)$, so $\frac{Y_0-u}{Y_0-X_0}-\rho\le 1$ and hence $f(u)\ge g(u)-\Delta$.
+\item On $K_2=[Y_0-\rho,Y_0+\rho]$: $Y_0-u\le\rho\le\rho(Y_0-X_0)$, so $\frac{Y_0-u}{Y_0-X_0}-\rho\le 0$ and hence $f(u)\ge g(u)$.
+\item On $J_0=[Z_0-k_Z,Z_0+k_Z]$: $Y_0-u\ge (Y_0-Z_0)-k_Z \ge \lambda(Y_0-X_0)-\rho(Y_0-X_0)$, so $g(u)-f(u)\ge (\lambda-2\rho)\Delta$.
+\end{itemize}
+Reindexing both inputs up to the common floor $f$, zeroing the old inputs, translating vertically by $-f$, lowering the output beam to the constant height $(\lambda-2\rho)\Delta$ on $J_0$, and applying SAC Theorem~14.3 on $(K_1,K_2,J_0)$ with log-oscillation $\sigma=32\eta$ (since every equilibrium share lies within $2\rho\le\eta/8$ of $\lambda\in[1/8,7/8]$) gives
+\[
+ M.\mathrm{cost}(g-\Delta,g,g)
+ \;\ge\; \frac{(\lambda-2\rho)\Delta\,\omega(K_1)}{\lambda + (1-\lambda)\,\omega(K_1)/\omega(K_2)}\,\pospart{\log 2 - 32\eta}.
+\]
+Because $\lambda\in[1/8,7/8]$, $\rho\le\eta/16$, $\omega(K_1)/\omega(K_2)\le 2\eta$, and $\eta\le 1/1024$, we have $(1-32\eta)(\lambda+(1-\lambda)\cdot 2\eta)\le \lambda-2\rho$ and $\log 2 - 32\eta \ge (1-64\eta)\log 2$ (using $\log 2 > 1/2$). Multiplying yields $(1-32\eta)(1-64\eta)\ge 1-96\eta$, proving~\eqref{eq:asym-ref}. Note that taking $k\ll\rho$ is indispensable: equal widths $k=\rho$ would keep $\omega(K_1)/\omega(K_2)\approx 1$ and leave a bounded-away-from-one harmonic loss.
+\end{proof}
+
+\begin{lemma}[Local Patch Exchange Without Submodularity]\label{lem:patch-exchange}
+Let $0<s\le 1/16$, let $P\times Y\to O$ be a gate link (Interface~IV) with right floor $r$, let $D=(X_0,k,\rho)$ be $\eta$-fine, and let $\Delta>0$. Suppose a finite list $\cL$ of beams on $P$ covers $g-\Delta$ on $K_1$ and covers $g$ on $[0,L]\setminus K_1$ (pointwise by some member of $\cL$), while $r\le g$ on $K_2$ and $g(z)\le t(C-z)$ on $J_0$. Then
+\begin{equation}\label{eq:local-inc}
+ P.\mathrm{charge}(g::\cL) \;\le\; P.\mathrm{charge}(\cL) + O.\mathrm{charge}([t]) + 96\eta\,\Delta(sk)\log 2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By two-copy narrowing (Interface~IV(b)), $P.\mathrm{charge}(\cL) + \mathrm{realCost} \le P.\mathrm{charge}(\cL) + O.\mathrm{charge}([t])$, so $\mathrm{realCost}\le O.\mathrm{charge}([t])$. By difference-tap patch exchange (Interface~IV(c)), $\mathrm{realCost}+\mathrm{afterReal} = c_{\rm ref}+\mathrm{afterRef}$ with $\mathrm{afterReal}\le \Delta A$ ($A=\omega(K_1)\log 2$) and $P.\mathrm{charge}(g::\cL)-P.\mathrm{charge}(\cL)\le \mathrm{afterRef}$. Substituting \Cref{lem:asym-ref} ($c_{\rm ref}\ge (1-96\eta)\Delta A$) gives
+\[
+ P.\mathrm{charge}(g::\cL)-P.\mathrm{charge}(\cL)
+ \;\le\; \mathrm{realCost} + (\Delta A - c_{\rm ref})
+ \;\le\; O.\mathrm{charge}([t]) + 96\eta\,\Delta A.
+\]
+Using $\omega(K_1)\le sk$ yields~\eqref{eq:local-inc}, without ever assuming submodularity or diminishing conditional cost.
+\end{proof}
+
+\begin{proposition}[Inductive Strictness on Independent Chains]\label{prop:endpoint-advance}
+Let $0<s\le 1/16$ and let $P\times Y\to O$ be a gate link (Interface~IV) with right floor $r$ and endpoint share $m = 1-C/B$ ($u$ for outward, $v$ for return). If $\mathrm{StrictAt}(P,p)$, then $\mathrm{StrictAt}(O,\, mp+(1-m)r)$.
+\end{proposition}
+
+\begin{proof}
+Take any affine output test $t$ with $t(0) > mp+(1-m)r$, and set $4d \coloneqq t(0)-(mp+(1-m)r) > 0$. Let $g$ be the affine beam passing through $(0,p+d)$ and $(B,r+d)$, so $g(0)=p+d>p$ forces $c_g \coloneqq P.\mathrm{charge}([g]) > 0$ by hypothesis, while $g(B)=r+d$ and $g(C)=mp+(1-m)r+d = t(0)-3d$ leave strict clearance at both right and output endpoints. Set $\kappa \coloneqq d/8 > 0$ and $M \coloneqq \abs{g(0)} + \abs{g'} + \kappa + \abs{a_0} + 1$, where $a_0$ is $P$'s supplied floor.
+
+Choose $\eta\in(0,1/1024]$ small enough that $576\eta M s L\log 2 < c_g$. Next choose $\rho\in(0,\min(e,\eta/16)]$ small enough that $(|g'|+M+|t'|+1)(2\rho)\le\kappa$. Choose $N\in\bN$ with $N>2$ so $D \coloneqq L/N \le \eta\rho$ (hence $2D\le L$), and choose $n\in\bN$ so $\delta \coloneqq M/n$ satisfies $3\delta \le \kappa D^2$.
+
+Define the grid nodes $x_i = i D$ ($0\le i\le N$) and the \emph{clamped} patch centers
+\[
+ m_i \;\coloneqq\; \max\bigl(D,\; \min(L-D,\, x_i)\bigr)
+ \qquad (0\le i\le N),
+\]
+so every patch interval $K_1^{(i)} = [m_i-D,\, m_i+D]$ lies completely inside $[0,L]$ even at the boundary nodes $i=0$ and $i=N$, and every patch $D_i = (m_i,D,\rho)$ is $\eta$-fine. Note that for any $x\in[0,L]\setminus K_1^{(i)}$, clamping forces either $x < x_i - D$ (which rules out $i=0$ since $x\ge 0$) or $x > x_i + D$ (which rules out $i=N$ since $x\le L$).
+
+Now define the $n+1$ rows of affine beams $\cL_j = [g_{j,0},\dots,g_{j,N}]$ ($0\le j\le n$) by
+\begin{equation}\label{eq:affine-mesh}
+ g_{j,i}(x) \;\coloneqq\; g(x) - (M - j\delta)(B - x) + \kappa\bigl(2x_i x - x_i^2\bigr).
+\end{equation}
+We verify the four mesh properties:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Zero-cost bottom row ($j=0$):} On $x\in[0,L]\subseteq[0,1]$, $B-x\ge 1$, $g(x)\le\abs{g(0)}+\abs{g'}$, and $2x_i x - x_i^2 = x^2 - (x-x_i)^2 \le 1$, so $g_{0,i}(x) \le \abs{g(0)}+\abs{g'}-M+\kappa \le a_0$. Hence every beam in $\cL_0$ is supplied, giving $P.\mathrm{charge}(\cL_0)=0$.
+\item \emph{Right and output clearances:} Since $0\le M-j\delta\le M$, $\abs{y-B}\le 2\rho$ on $K_2$, and $\abs{z-C}\le 2\rho$ on $J_0$, the choice $(|g'|+M+|t'|+1)(2\rho)\le\kappa$ together with $2x_i y - x_i^2\ge 0$ on $K_2$ and $2x_i z - x_i^2 \le 4$ on $J_0$ preserves $r\le g_{j,i}(y)$ on $K_2$ and $g_{j,i}(z)\le t(C-z)$ on $J_0$ for every $(j,i)$.
+\item \emph{Row-to-row patch coverage:} For any $x\in[0,L]$, $B-x\le 3$ gives $g_{j+1,i}(x) - 3\delta \le g_{j,i}(x)$ everywhere. Moreover, whenever $x\in[0,L]\setminus K_1^{(i)}$:
+ \begin{itemize}
+ \item if $x > x_i + D$ (so $i+1\le N$), then $x_{i+1} = x_i + D$ yields
+ \[
+  g_{j,i+1}(x) - g_{j,i}(x)
+  = \kappa\bigl(2x_{i+1}x - x_{i+1}^2 - (2x_i x - x_i^2)\bigr)
+  = \kappa D\bigl(2x - 2x_i - D\bigr) > \kappa D^2 \ge 3\delta,
+ \]
+ so $g_{j+1,i}(x)\le g_{j,i}(x)+3\delta \le g_{j,i+1}(x)$;
+ \item if $x < x_i - D$ (so $i\ge 1$), then symmetrically $g_{j,i-1}(x) - g_{j,i}(x) = \kappa D(2x_i - D - 2x) > \kappa D^2 \ge 3\delta$, so $g_{j+1,i}(x)\le g_{j,i-1}(x)$.
+ \end{itemize}
+ Thus the previous row $\cL_j$ covers $g_{j+1,i} - 3\delta$ on $K_1^{(i)}$ and covers $g_{j+1,i}$ on $[0,L]\setminus K_1^{(i)}$.
+\item \emph{Finite sweep bound:} Applying \Cref{lem:patch-exchange} with $\Delta=3\delta$ sequentially to each of the $N+1$ entries of $\cL_{j+1}$ above $\cL_j$ yields
+ \[
+  P.\mathrm{charge}(\cL_{j+1}) \;\le\; P.\mathrm{charge}(\cL_j) + (N+1)\bigl(O.\mathrm{charge}([t]) + 96\eta(3\delta)(sD)\log 2\bigr).
+ \]
+\end{enumerate}
+Summing from $j=0$ to $n-1$, noting $g_{n,0}=g\in\cL_n$ (hence $c_g\le P.\mathrm{charge}(\cL_n)$), and using $n\delta = M$ and $(N+1)D = L+D \le 2L$ gives
+\begin{align*}
+ 0 \;<\; c_g
+ &\;\le\; n(N+1)\,O.\mathrm{charge}([t]) + 288\eta M s\bigl((N+1)D\bigr)\log 2\\
+ &\;\le\; n(N+1)\,O.\mathrm{charge}([t]) + 576\eta M s L\log 2.
+\end{align*}
+Since $576\eta M s L\log 2 < c_g$, we conclude $O.\mathrm{charge}([t]) > 0$.
+\end{proof}
+
+\subsection{Two-Copy Guard Cancellation and Exact Cutoff}\label{sec:cutoff-diagonal}
+
+We now pass from independent four-gate chains to the repeated-variable term $Q(w) = R(w,w)$, where $R(u_1,u_2) \coloneqq F(F(\bar x,\bar y,u_1), a, u_2)$.
+
+\begin{theorem}[Exact Critical Cutoff and Partial-Bridge Price Law]\label{thm:cutoff-main}
+Fix $0<s\le 1/16$, assume Interfaces~II--V(a) (\Cref{sec:sac-realizability}), and let $0\le h\le b\le 3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Exact supply and debt cutoff:} The original mod-4 second return is persistently supplied at height~$1/4$ if and only if $h\ge\hc(s)$; equivalently, $\debt(h) > 0 \iff h < \hc(s)$ and $\debt(h) = 0 \iff h\ge \hc(s)$.
+\item \textbf{Partial- and full-bridge price law:} On the variable-height two-port bridge bill $F_{h,b}$~\eqref{eq:bridge-bill-form} with $\at{\bar x}{H(s)}$ as target query, $\mathrm{quote}(F_{h,b}) = (r(s)-\debt(h),\, r(s)-\debt(b))$ and $\jump(h,b) = \debt(h)-\debt(b)$ satisfy
+\begin{equation}\label{eq:chord-bracket}
+ \frac{\min(b,\hc(s)) - h}{\hc(s) - h}\,\debt(h) \;\le\; \jump(h,b) \;\le\; \min\bigl\{\debt(h),\,(b-h)\unitK(s)\bigr\}
+ \qquad (h < \hc(s)).
+\end{equation}
+Consequently, $\jump(h,b) > 0$ (and $F_{h,b}$ is non-submodular) if and only if $b > h$ and $h < \hc(s)$; $\jump(h,b) = 0$ if and only if $b = h$ or $h\ge \hc(s)$. Raising $b$ beyond $\hc(s)$ saturates the jump at $\debt(h)$.
+\item \textbf{Exact classical approximation distance and strictly partial bridges:} For every $0\le h\le b\le 3$, the eight-subset bill $F_{h,b}$ satisfies $0\le\jump(h,b)\le\debt(h)\le\min((3-h)\unitK(s),\,r(s))$ and hence~\eqref{eq:shannon-feasible}. By \Cref{thm:exact-distance}, its exact minimax $\ell_\infty$ distance to the finite and countable discrete entropic regions as well as the rank-mixture, polymatroid, and submodular cones is $\jump(h,b)/4$ across all eight subset bills and $\jump(h,b)/2$ across both the nested quote pair and all twelve first-time marginal queries, and $F_{h,b}\in\mathcal{H}_{\rm fin} \iff F_{h,b}\in\mathcal{S} \iff (b=h \text{ or } h\ge\hc(s))$. In particular, for every strictly partial bridge $h<b<\hc(s)$---and concretely for $(h,b)=(5/8,\,5/4)$ across all $0<s\le 1/16$---we have $0<\jump(h,b)<\debt(h)$ with strictly positive residual debt $\debt(b)>0$, while the exact classical distances remain $\jump(h,b)/4$ and $\jump(h,b)/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $h\ge\hc(s)$, \Cref{prop:forward-supply}(ii) gives $\debt(h)=0$ and persistent supply of the original mod-4 return. Suppose next that $1\le h < \hc(s)$. Define the \emph{guard height}
+\begin{equation}\label{eq:guard-height}
+ g \;\coloneqq\; \frac{D(s,h)}{1-v} \;=\; \frac{v(1-u)}{1-v}\,\bigl(\hc(s)-h\bigr).
+\end{equation}
+Using $v\in[6/25,1/4]$, $u\in(1/2-s^2,1/2)$, $v(1-u)\le 13/100$, and $\hc(s)-h < 1/3$, we obtain $0 < g \le 1/8$. Adjoin an independent fresh variable $\at{z}{g}$ and form two independent copies of the four-variable block $(\bar x,\bar y,a,w)$. Adding the first copy's leaves to the second and adding $z$ to the second copy's $w$ is an invertible triangular substitution preserving all floor taps; zeroing the original second block by two-copy decoupling (Interface~III) gives $c(\at{Q(w)}{(1/4)},\,\at{Q(w+z)}{(1/4)}) \le 2\debt(h)$. By bi-additivity of $R(\cdot,\cdot)$,
+\[
+ Q(w+z) - Q(w) \;=\; R(w+z,\, z) + R(z,\, w).
+\]
+In the first summand $R(w+z, z)$, the inner and outer $W$-floors are $(\alpha,\gamma)=(0,g)$, so~\eqref{eq:four-height} gives
+\[
+ p_4(s,h,0,g) \;=\; \frac{1}{4} - D(s,h) + (1-v)g \;=\; \frac{1}{4}
+\]
+identically. By \Cref{prop:forward-supply}(i), $R(w+z,z)$ is persistently supplied at height~$1/4$ and cancels from the difference. The remaining summand $R(z,w)$ has independent fresh right leaves at all four gates with $W$-floors $(\alpha,\gamma)=(g,0)$, giving by~\eqref{eq:four-height} the strictly deficient endpoint height
+\begin{equation}\label{eq:independent-deficit}
+ p_4(s,h,g,0) \;=\; \frac{1}{4} - D(s,h) + vu(1-v)g \;=\; \frac{1}{4} - (1-uv)D(s,h) \;<\; \frac{1}{4}.
+\end{equation}
+Four successive applications of \Cref{prop:endpoint-advance} on the independent chain $R(z,w)$ therefore force
+\begin{equation}\label{eq:two-copy-gap}
+ 0 \;<\; c\bigl(\at{R(z,w)}{(1/4)}\bigr) \;\le\; 2\debt(h),
+\end{equation}
+proving $\debt(h)>0$ for every $1\le h < \hc(s)$.
+
+To extend positivity to $0\le h < 1$ and establish~\eqref{eq:chord-bracket}, note that by Angular convexity (Interface~V(a)), $h\unitK(s)+\debt(h)$ is convex on $[0,\infty)$; subtracting the linear term $h\unitK(s)$ shows $\debt(h)$ itself is convex. Since $\debt(\hc(s))=0$, convexity along the chord from $h$ to $\hc(s)$ gives
+\begin{equation}\label{eq:debt-chord}
+ \debt(y) \;\le\; \frac{\hc(s)-y}{\hc(s)-h}\,\debt(h)
+ \qquad (0\le h\le y\le \hc(s),\; h<\hc(s)).
+\end{equation}
+Taking $y=1$ for $0\le h<1$ forces $\debt(h)\ge \frac{\hc(s)-h}{\hc(s)-1}\debt(1) > 0$, completing~(i). For~(ii), taking $y=\min(b,\hc(s))$ in~\eqref{eq:debt-chord} and subtracting from $\debt(h)$ yields the lower bound in~\eqref{eq:chord-bracket}, while monotonicity of $h\unitK(s)+\debt(h)$ and $\debt(b)\ge 0$ give the upper bound. Hence $\jump(h,b)>0 \iff (b>h \text{ and } h<\hc(s))$. Whenever $\jump(h,b)>0$, equation~\eqref{eq:bridge-quotes} gives $\mathrm{slack}(F_{h,b}) = -\jump(h,b) < 0$ directly---holding uniformly for both partial ($h<b<\hc(s)$) and full ($b\ge\hc(s)$) bridges without requiring $\debt(b)=0$---which refutes submodularity.
+
+Finally, for~(iii), we verify $0\le\jump\le d\le\min(a,p)$ (which implies~\eqref{eq:shannon-feasible}) for $F_{h,b}$ with $a=(3-h)\unitK(s)$, $p=r(s)$, $d=\debt(h)$, and $\jump=\jump(h,b)$. Because $h\mapsto h\unitK(s)+\debt(h)$ is nondecreasing and $\debt(3)=0$ (since $3>\hc(s)$), we obtain $0\le\jump(h,b)\le\debt(h) = \debt(h)-\debt(3) \le (3-h)\unitK(s) = a \le 3\unitK(s) < 15\unitK(s) < r(s) = p$. Applying \Cref{thm:exact-distance} establishes the exact distances and the zero-distance equivalence $F_{h,b}\in\mathcal{H}_{\rm fin}\iff F_{h,b}\in\mathcal{S}\iff \jump(h,b)=0$. For $h<b<\hc(s)$, part~(i) gives $\debt(b)>0$ and hence $0<\jump(h,b)<\debt(h)$; since $5/8 < 5/4 < \hc(s)$ for all $0<s\le 1/16$, $(h,b)=(5/8,5/4)$ realizes this strictly partial regime at every narrow width.
+\end{proof}

@@ -1,0 +1,88 @@
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Motivation: Why Conditioning Can Raise Query Cost}\label{sec:intro-motivation}
+
+A cornerstone of classical information theory is that conditioning cannot increase entropy~\cite{CoverThomas2006}: on any fixed discrete probability space, enlarging the known context from $Z$ to $(Z,A)$ never increases the marginal uncertainty of a fresh query $X$,
+\[
+ \Hshannon(X\mid Z,A) \;\le\; \Hshannon(X\mid Z).
+\]
+Equivalently, joint Shannon entropy is submodular as a set function. The same decreasing-marginal law governs linear subspace dimension, matroid rank~\cite{Fujishige2005,Oxley2011}, and every nonnegative linear combination or convergent series of such functionals shifted by fixed per-query fees. Behind all of these classical models lies a common structural premise: \emph{if two sources $A$ and $P$ can each independently supply the same non-trivial object $D$, then $D$ must reside in their shared overlap}, forcing the joint cost of $(A,P)$ to receive a discount of at least the cost of~$D$.
+
+In compositional and nonlinear systems, however, functional substitutability decouples from raw overlap. Consider a bilinear multiplication gate combining two statistically independent input legs $X$ and $Y$ into an intermediate-sector output fragment $D$. Because output temperature interpolates between both legs, raising $X$ alone \emph{or} raising $Y$ alone can each push the gate output past the required threshold to supply~$D$, even though $X$ and $Y$ share zero raw bits and remain strictly additive together. Once $D$ is already present in the context at prior cost $d>0$, whichever supplier arrives first absorbs the single subsidy~$d$; when the second supplier arrives later, that credit cannot be deducted twice, so the marginal price of the \emph{exact same} first-time query rises strictly from $p-d$ to~$p$.
+
+In this paper we analyze and sharply quantify this phenomenon inside OpenAI's simultaneous adelic comparison (SAC) framework for arithmetic tensor geometry~\cite{OpenAI2026SAC,OpenAI2026ATG}. Whereas the symmetric three-sector single-gate geometry and its vanishing relative loss already appear in~\cite[\S14.3]{OpenAI2026SAC}, the main mathematical difficulty emerges in multi-gate circuits with \emph{repeated variables} and variable-height two-port bridges: deciding precisely when an additional source strictly raises the marginal query cost, how fast the non-submodular rise vanishes at the boundary, and how far the resulting eight-subset bill lies from the discrete entropic region and the cones of polymatroids and submodular functions.
+
+\subsection{Statement of Main Results}\label{sec:intro-main}
+
+Throughout, $\unitK(s) = \omega(Y)\log 2 > 0$ denotes the angular unit of a reference sector of half-width $s^3$ ($0<s\le 1/16$) in natural logarithms (see~\eqref{eq:angular-density}), so $\unitK(s) = \Theta(s^3)$. Our main contributions are organized into three theorems.
+
+\begin{theorem}[Exact Classical Approximation Distance and Single-Gate Obstruction]\label{thm:main-single}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Exact minimax distance and realizability (\Cref{sec:classical}).} Let $F\colon 2^{\{D,A,P\}}\to\bR$ be a three-item partial-bridge bill of the form $F(S)=aI_A(S)+pI_P(S)+I_D(S)(1-I_P(S))(d-\jump I_A(S))$ with $\jump\ge 0$ (where $I_T(S)=\mathbf{1}_{S\cap T\ne\emptyset}$). Every submodular function incurs $\ell_\infty$ error at least $\jump/4$ across all eight subset bills and at least $\jump/2$ across both the nested quote pair $(\mathrm{fee}_F(\{D\},P),\,\mathrm{fee}_F(\{A,D\},P))$ and all twelve first-time marginal queries. Moreover, inside any monotone classical class between the finite discrete entropic region (or linear/matroid rank mixtures) and the polymatroid cone, the total-bill bound $\jump/4$ (respectively, the twelve-marginal bound $\jump/2$) is attained---or even approached in the infimum---\emph{if and only if} $0\le\jump\le\min(2a,2d)$ and $d-\jump/2\le p$. Whenever these inequalities fail, $L \coloneqq \max\{\jump-a,\jump-d,d-p\} > \jump/2$ bounds every monotone model strictly away from both targets ($\ge L/2 > \jump/4$ on total bills and $\ge L > \jump/2$ on marginals); whenever they hold, a single explicit four-source finite discrete Shannon entropy model attains $\jump/4$ on total bills and $\jump/2$ on all twelve first-time marginals simultaneously (matching the minimum over all submodular functions).
+\item \emph{Single-gate obstruction (\Cref{sec:single-gate}).} Fix $0<s\le 1/16$ and take the symmetric three-sector binary multiplication gate $\Gamma_J(X,Y)$ of~\cite[\S14.3]{OpenAI2026SAC} on sectors $(-s, +s; 0)$ of half-width $s^3$. With $D = \at{\Gamma_J(X,Y)}{(\frac{1}{2}-s^2)}$ already present, querying $P=\at{Y}{1}$ directly costs $\unitK(s)-z$, whereas attaching the independent source $A=\at{X}{1}$ first raises the marginal cost of the same query $P$ to $\unitK(s)$, where
+\[
+ \frac{1}{2} - 4s^2 \;<\; \frac{z}{\unitK(s)} \;<\; \frac{1}{2} - \frac{s^2}{5},
+ \qquad
+ \frac{z}{\unitK(s)} \;>\; \frac{31}{64},
+ \qquad
+ \lim_{s\downarrow 0}\frac{z}{\unitK(s)} = \frac{1}{2}.
+\]
+Consequently, the exact $\ell_\infty$ distance from the eight-subset bill to the discrete entropic region and the polymatroid and submodular cones is $z/4 > \frac{31}{256}\unitK(s)$ on total bills and $z/2 > \frac{31}{128}\unitK(s)$ on marginal quotes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Critical Cutoff and Partial-Bridge Price Law]\label{thm:main-cutoff}
+Consider the four-gate mod-4 second return with repeated variable $w$ and variable-height two-port bridge raising the outer second-digit height from $h$ to $b$ ($0\le h\le b\le 3$, $0<s\le 1/16$; \Cref{sec:cutoff}). Define
+\begin{equation}\label{eq:intro-hc}
+ \hc(s) \;\coloneqq\; \frac{5}{4} + \frac{16s^2 - 12s^4}{(1-6s^2)(1+2s^2)},
+ \qquad
+ 16s^2 \;<\; \hc(s) - \frac{5}{4} \;<\; 17s^2.
+\end{equation}
+Let $\debt(h)$ be the increment of the reduced binary return $Q(w) = F(F(\bar x,\bar y,w),a,w)$ at height~$1/4$. Then the first-time query $\at{\bar x}{H(s)}$ has quote pair $(r(s)-\debt(h),\, r(s)-\debt(b))$ with marginal jump $\jump(h,b) = \debt(h)-\debt(b)$, and:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\debt(h) > 0 \iff h < \hc(s)$, and $\debt(h)=0$ (with persistent supply of the original mod-4 return) $\iff h\ge \hc(s)$.
+\item Strict price rise ($\jump(h,b)>0$, refuting submodularity) occurs if and only if $b>h$ and $h<\hc(s)$; equivalently, for fixed $h\in[5/4,4/3]$ and $b>h$, if and only if $s^2 > \ebreak(h)$ (given in~\eqref{eq:ebreak}).
+\item By \Cref{thm:main-single}(i), the exact $\ell_\infty$ distance between the variable-height two-port bill $F_{h,b}$ and the discrete entropic region (as well as the polymatroid and submodular cones) is identically $\jump(h,b)/4$ on total bills and $\jump(h,b)/2$ on marginal queries; thus $\hc(s)$ is the exact threshold at which this classical distance vanishes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two-Regime Scaling and Quadratic Vanishing at \texorpdfstring{$\hc(s)$}{hc(s)}]\label{thm:main-scaling}
+Under the setting of \Cref{thm:main-cutoff}, put $x = \pospart{\hc(s)-h}$, $\ell = \min(b-h,x)$, and $\PhiScale(s,h,b) = \ell\min(1,x/s^2)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Under fresh-leaf mask pricing, $2^{-1373}\PhiScale \le \jump(h,b)/\unitK(s) \le \PhiScale$ for all $0<s\le 1/16$; for $s\le 1/128$ and $\PhiScale(s,h,b)>0$, subinterval first-gate tests improve the lower bound to $\jump(h,b)/\unitK(s) > \PhiScale(s,h,b)/10^{60}$. For a full bridge ($b\ge\hc(s)$), $\jump/\unitK(s)$ scales linearly as $\Theta(\hc(s)-h)$ for $x\ge s^2$ and quadratically as $\Theta((\hc(s)-h)^2/s^2)$ for $0<x\le s^2$.
+\item \emph{Quadratic vanishing without two-sided second-order expansion.} At the exact cutoff $h=\hc(s)$, $\debt$ is differentiable with $\debt'(\hc(s))=0$, yet the second-order quotient $\debt(h)/(h-\hc(s))^2$ admits no two-sided limit as $h\to\hc(s)$ ($h\ne\hc(s)$).
+\item \emph{Scale separation at $5/4$ and $h_1(s)$.} For a full bridge at the limit height $h=5/4$ (which lies inside the linear regime since $\hc(s)-5/4 > 16s^2 > s^2$), the normalized rise satisfies $\jump/\unitK(s) = \Theta(s^2)$ and the unnormalized rise satisfies $\jump = \Theta(s^5)$. At the first-order cutoff approximation $h_1(s)=\frac{5}{4}+16s^2$ (which lies inside the quadratic window), the normalized rise satisfies $\jump/\unitK(s) = \Theta(s^6)$ and the unnormalized rise satisfies $\jump = \Theta(s^9)$.
+\end{enumerate}
+\end{theorem}
+
+\Cref{tab:overview} collects the single-gate bounds alongside three concrete multi-gate benchmarks proved in \Cref{sec:scaling-benchmarks}, including the strict positivity of the borderline limit height $h=5/4$ at $s=2^{-40}$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Overview of the single-gate obstruction and three concrete quantitative benchmarks (rises normalized by each geometry's angular unit $\unitK > 0$; by \Cref{thm:main-single}(i), the classical $\ell_\infty$ distance is exactly $\jump/2$ on marginal queries and $\jump/4$ on total subset bills, using digit-column monotonicity for Benchmark~I in \Cref{prop:benchmarks}(ii)).}\label{tab:overview}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & Scale $s$ & Early / Late Quote & Normalized Rise $\jump/\unitK$ & Marginal Dist. \\
+\midrule
+Single Gate (\S\ref{sec:single-gate}) & $0<s\le 1/16$ & $\unitK-z\;/\;\unitK$ & $(31/64,\, 1/2)\to 1/2$ & $> 0.24218\,\unitK$ \\
+Benchmark~I (\S\ref{sec:scaling-benchmarks}) & $s=1/16$ & $3\unitK-z\;/\;3\unitK$ & $> 0.0253$ & $> 0.01265\,\unitK$ \\
+Benchmark~II (\S\ref{sec:scaling-benchmarks}) & $s=1/128$ & $r-\delta_2\;/\;r$ & $(0.03690393,\, 0.07819271)$ & $> 0.01845\,\unitK$ \\
+Benchmark~III ($h=5/4$) & $s=2^{-40}$ & $r-\debt(5/4)\;/\;r$ & $(3.2\times 10^{-69},\, 1.034\times 10^{-24})$ & $> 1.6\times 10^{-69}\,\unitK$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conditional Formalization Scope and Paper Organization}\label{sec:intro-scope}
+
+Every theorem and quantitative bound in this paper is backed by 485 declarations across 55 modules machine-checked in Lean~4.34.0~\cite{deMouraUllrich2021} with Mathlib~\cite{Mathlib2020}, using exclusively the three standard foundation axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry} placeholders and zero custom axioms. To keep the trust boundary completely transparent:
+\begin{itemize}
+\item All results of \Cref{sec:classical}---the decreasing-marginal exclusions for countable discrete Shannon conditional entropy, linear rank, matroid rank, and nonnegative mixtures (\Cref{prop:classical-falls}), the arbitrary partial-bridge accounting and lower bounds (\Cref{lem:abstract-obstruction}), and the complete exact minimax distance, quantitative outside-feasibility gap, explicit four-source finite/countable entropy and linear/matroid rank constructions, and iff realizability/infimum characterization (\Cref{thm:exact-distance})---are verified \emph{unconditionally} from Mathlib alone.
+\item Because OpenAI's December~14, 2026 SAC preprint~\cite{OpenAI2026SAC} itself has not yet been formalized from scratch in Lean, our SAC-dependent Lean results (\Cref{sec:single-gate,sec:cutoff,sec:scaling}, including their exact classical distance specializations on single-gate, partial-bridge, full-bridge, and benchmark bills) take the cited SAC rules as explicit typed structure parameters; no critical height, gate numerical bound, or copy-comparison inequality is ever assumed as an input. \Cref{sec:sac-bridge} states the mathematical meaning of every SAC interface explicitly and explains how the SAC construction instantiates each one.
+\end{itemize}
+
+To keep the mathematical narrative readable, we omit inline Lean code identifiers throughout \Cref{sec:classical,sec:sac-bridge,sec:single-gate,sec:cutoff,sec:scaling}; the verification architecture is summarized in \Cref{sec:formalization}, the complete theorem-to-declaration mapping is tabulated in \Cref{app:index}, and the full Lean~4 archive and companion scripts are publicly available at \url{https://github.com/raylee3037-arch/non-submodular-query-pricing-sac}.
+
+The remainder of the paper is organized as follows. \Cref{sec:classical} develops the three-item partial-bridge bill, reviews classical decreasing-marginal functionals, and proves the exact minimax approximation distance theorem. \Cref{sec:sac-bridge} states the SAC primitives and explicit mathematical definitions of all interface structures. \Cref{sec:single-gate} establishes the single-gate bounds and exact admissible price interval of the local single-gate rules. \Cref{sec:cutoff} constructs the asymmetric-patch endpoint reverse induction and two-copy guard cancellation to prove \Cref{thm:main-cutoff}. \Cref{sec:scaling} proves the full quantitative scaling bounds, quadratic vanishing at $\hc(s)$, inverse width test, and three concrete benchmarks. \Cref{sec:formalization} documents the Lean~4 architecture and reproducibility workflow, and \Cref{app:index} provides the complete declaration index and 33-point rational grid.

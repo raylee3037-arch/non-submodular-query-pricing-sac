@@ -1,0 +1,97 @@
+\section{Single-Gate Construction and Exact Admissible Interval}\label{sec:single-gate}
+
+Before turning to the repeated-variable multi-gate cutoff, we analyze a single binary multiplication gate. The symmetric three-sector geometry and its vanishing relative loss originate in~\cite[\S14.3, Example]{OpenAI2026SAC}; here we extract an eight-subset non-submodular bill at height $\tau(s)=\tfrac{1}{2}-s^2$, determine its exact $\ell_\infty$ distance to the discrete entropic region and the polymatroid and submodular cones, and characterize the exact admissible price interval implied by the two local single-gate rules of Interface~I alone.
+
+\subsection{Symmetric Binary Gate and Eight-Subset Tariff}\label{sec:single-tariff}
+
+Fix an angular scale $0<s\le 1/16$, set $e=s^2\le 1/256$, and take the symmetric three-sector multiplication gate $\Gamma_J\colon I_1\times I_2\to J$ over $\bF_2$ with
+\[
+ I_1 = [-s-s^3,\,-s+s^3],
+ \qquad
+ J = [-s^3,\,s^3],
+ \qquad
+ I_2 = [s-s^3,\,s+s^3].
+\]
+Let $X,Y$ be two fresh independent $\bF_2$-variables initially tapped only at floor height~$0$ on sectors $I_1$ and $I_2$, respectively. Because the angular density $d\omega(u) = du/(2(1+u^2)^{3/2})$ is even, $\omega(I_1)=\omega(I_2)$; write $\unitK(s) = \omega(I_2)\log 2 > 0$ for the unit price of tapping either input to height~$1$.
+
+Choose the three readings of \Cref{sec:classical} to be:
+\begin{equation}\label{eq:single-taps}
+ D = \at{\Gamma_J(X,Y)}{\tau(s)},
+ \qquad
+ A = \at{X}{1},
+ \qquad
+ P = \at{Y}{1},
+ \qquad
+ \tau(s) \coloneqq \frac{1}{2} - s^2.
+\end{equation}
+Here $D$ reads the output \emph{fragment} on the intermediate sector $J$, not the raw Boolean truth table $X\cdot Y$ (whose entropy under uniform inputs is strictly less than $\log 2$, as noted in~\cite[\S14.3, Example]{OpenAI2026SAC}).
+
+\begin{lemma}[Single-Gate Share Bounds and Eight-Subset Bill]\label{lem:single-bill}
+Let $0<s\le 1/16$ and let $G$ be any realization of Interface~I (\Cref{sec:sac-realizability}). Put $z = G.\mathrm{cost}(0,0,\tau(s))$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every equilibrium $u = \lambda_1 u_1 + \lambda_2 u_2$ ($u_1\in I_1$, $u_2\in I_2$, $u\in J$) has both shares in $[\tfrac{1}{2}-s^2,\,\tfrac{1}{2}+s^2]$, and all share ratios satisfy $\log(\lambda_i/\lambda_i')\le \sigma_{\rm raw}(s) \coloneqq \log\!\bigl(\frac{1/2+s^2}{1/2-s^2}\bigr) \le 32s^2$.
+\item Consequently, the eight-subset bill
+\[
+ F_G(S) = \mathbf{1}_{A\in S}\unitK(s) + \mathbf{1}_{P\in S}\unitK(s) + \mathbf{1}_{D\in S}\, G.\mathrm{cost}\bigl(\mathbf{1}_{A\in S},\mathbf{1}_{P\in S},\tau(s)\bigr)
+\]
+equals the full-supply tariff $F_{\unitK(s),\unitK(s),z,z}$ of~\eqref{eq:tariff}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), writing $u = \lambda_1(u_1+s) + \lambda_2(u_2-s) + s(\lambda_2-\lambda_1)$ yields $s\abs{\lambda_2-\lambda_1}\le \abs{u}+\lambda_1\abs{u_1+s}+\lambda_2\abs{u_2-s}\le 2s^3$, so $\abs{\lambda_i-1/2}\le s^2$. Since $1/2-s^2 \ge 1/16$, $\log(\lambda/\lambda')\le \lambda/\lambda'-1 \le 2s^2/(1/2-s^2)\le 32s^2$. For~(ii), tapping $X$ alone to height~$1$ (or $Y$ alone to height~$1$) gives $\min_{\text{equilibria}}(\lambda_1\cdot 1 + \lambda_2\cdot 0) \ge \tfrac{1}{2}-s^2 = \tau(s)$, so equilibrium propagation in Interface~I forces $G.\mathrm{cost}(1,0,\tau(s)) = G.\mathrm{cost}(0,1,\tau(s)) = G.\mathrm{cost}(1,1,\tau(s)) = 0$. Evaluating all eight subsets of $\{D,A,P\}$ gives $F_G = F_{\unitK(s),\unitK(s),z,z}$.
+\end{proof}
+
+\subsection{Tight Gap Bounds and Exact Classical Distance}\label{sec:single-bounds}
+
+\begin{theorem}[Single-Gate Obstruction and Convergence to $1/2$]\label{thm:single-gate}
+For every $0<s\le 1/16$ and every realization $G$ of Interface~I, the marginal cost of the first-time query $P=\at{Y}{1}$ is $\unitK(s)-z$ directly after $D$ and rises strictly to $\unitK(s)$ after additionally attaching $A=\at{X}{1}$, where the jump $z$ satisfies
+\begin{equation}\label{eq:single-half-gap}
+ \frac{1}{2} - 4s^2 \;<\; \frac{z}{\unitK(s)} \;<\; \frac{1}{2} - \frac{s^2}{5}.
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Uniformly for all $0<s\le 1/16$, $31/64 < z/\unitK(s) < 1/2$, and $z/\unitK(s)\to 1/2$ from below at exact rate $\Theta(s^2)$ as $s\downarrow 0$.
+\item Condition~\eqref{eq:shannon-feasible} holds ($0 < z < \unitK(s)/2$), so by \Cref{thm:exact-distance} the exact minimax $\ell_\infty$ distance between $F_G$ and the discrete entropic region (and the polymatroid and submodular cones) is $z/4 > \frac{31}{256}\unitK(s)$ across all eight subset bills and $z/2 > \frac{31}{128}\unitK(s)$ across both the nested quote pair and all twelve first-time marginal queries.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\omega(I_1)=\omega(I_2)$ and $m_1=m_2=1/2$, the harmonic mean in~\eqref{eq:sac-14-3} simplifies identically to $\mathcal{H} = \omega(I_2)$. Applying the zero-floor field bracket of Interface~I with the exact worst-case oscillation $\sigma_{\rm raw}(s) = \log\frac{1/2+s^2}{1/2-s^2}$ yields
+\begin{equation}\label{eq:one-raw-bracket}
+ \tau(s)\,\omega(I_2)\,\pospart{\log 2 - \sigma_{\rm raw}(s)}
+ \;\le\; z \;\le\;
+ \tau(s)\,\omega(J)\log 2.
+\end{equation}
+For the lower bound in~\eqref{eq:single-half-gap}, $\sigma_{\rm raw}(s)\le \frac{2s^2}{1/2-s^2}$ and $\log 2 > 2/3$ imply
+\[
+ \tau(s)\bigl(\log 2 - \sigma_{\rm raw}(s)\bigr) \;\ge\; \bigl(\tfrac{1}{2}-s^2\bigr)\log 2 - 2s^2 \;>\; \bigl(\tfrac{1}{2}-4s^2\bigr)\log 2.
+\]
+For the upper bound, on $I_2=[s-s^3,s+s^3]$ we have $\abs{u}\le s+s^3\le \frac{101}{100}s$, and the elementary bound $(1+x^2)^{3/2}\le 1 + \tfrac{3}{2}x^2 + \tfrac{3}{8}x^4$ gives $(1+(s+s^3)^2)^{3/2}\le 1 + \tfrac{8}{5}s^2$ for $s\le 1/16$. Comparing the angular density on $I_2$ against the maximum density $1/2$ on $J=[-s^3,s^3]$ gives $\omega(J) \le s^3 \le (1+\tfrac{8}{5}s^2)\omega(I_2)$, whence
+\[
+ \frac{z}{\unitK(s)} \;\le\; \bigl(\tfrac{1}{2}-s^2\bigr)\bigl(1+\tfrac{8}{5}s^2\bigr)
+ = \frac{1}{2} - \frac{s^2}{5} - \frac{8}{5}s^4 \;<\; \frac{1}{2} - \frac{s^2}{5}.
+\]
+Substituting $s^2\le 1/256$ into the lower bound yields $z/\unitK(s) > 1/2 - 4/256 = 31/64$, so $0<z<\unitK(s)/2$ verifies~\eqref{eq:shannon-feasible} with $a=p=\unitK(s)$ and $d=\jump=z$; \Cref{lem:single-bill}(ii) and \Cref{thm:exact-distance} then give~(ii).
+\end{proof}
+
+\subsection{Exact Characterization of the Local Single-Gate Rules}\label{sec:single-interval}
+
+A natural question is whether the gap in~\eqref{eq:one-raw-bracket} is merely an artifact of loose algebra or an inherent underdetermination of the two local single-gate axioms in Interface~I. The following proposition resolves this sharply.
+
+\begin{proposition}[Admissible Price Interval and Underdetermination]\label{prop:one-interval}
+Fix $0<s\le 1/16$ and set $\sigma_{\rm raw}(s) = \log\frac{1/2+s^2}{1/2-s^2}$, $r_{\rm lo}(s) = \omega(I_2)\pospart{\log 2 - \sigma_{\rm raw}(s)}$, and $r_{\rm hi}(s) = \omega(J)\log 2$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A real number $z$ equals $G.\mathrm{cost}(0,0,\tau(s))$ for some realization $G$ of Interface~I if and only if
+\begin{equation}\label{eq:exact-one-interval}
+ \tau(s)\,r_{\rm lo}(s) \;\le\; z \;\le\; \tau(s)\,r_{\rm hi}(s).
+\end{equation}
+\item The endpoints satisfy $r_{\rm lo}(s) < r_{\rm hi}(s)$, so the two local rules of Interface~I alone do not pin $z$ to a single value.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First, the extreme share values $1/2\pm s^2$ are both attained inside $I_1\times I_2\to J$, so $\sigma_{\rm raw}(s)$ is the exact minimum valid oscillation constant over all equilibria. Necessity of~\eqref{eq:exact-one-interval} is then~\eqref{eq:one-raw-bracket}. For sufficiency, given any $z$ in~\eqref{eq:exact-one-interval}, set $c = z/\tau(s)\in[r_{\rm lo}(s),r_{\rm hi}(s)]$ and define $G_c.\mathrm{cost}(a,b,t) \coloneqq \pospart{t-(a+b)/2}\,c$. Because the midpoint equilibrium $\lambda_1=\lambda_2=1/2$ always lies in the equilibrium set, whenever $t\le \min(\lambda_1 a+\lambda_2 b)$ we have $t\le (a+b)/2$ and thus $G_c.\mathrm{cost}(a,b,t)=0$, verifying equilibrium propagation. For the zero-floor field bracket, any valid $\sigma$ satisfies $\sigma\ge\sigma_{\rm raw}(s)$, so $\omega(I_2)\pospart{\log 2-\sigma}\le r_{\rm lo}(s)\le c\le r_{\rm hi}(s)$, and multiplying by $t>0$ matches both bounds. Finally, $\sigma_{\rm raw}(s)>0$ and $\omega(I_2)\le\omega(J)$ force $r_{\rm lo}(s) < r_{\rm hi}(s)$.
+\end{proof}
+
+The witness $G_c$ in \Cref{prop:one-interval} characterizes the exact deductive reach of the two local single-gate rules in Interface~I (it is not claimed to arise from a full SAC adelic cone). To locate exact cutoff boundaries and vanishing exponents in multi-gate circuits with repeated variables, we now turn to the four-gate endpoint analysis in \Cref{sec:cutoff}.

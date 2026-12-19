@@ -1,0 +1,43 @@
+\section{Lean~4 Formalization Architecture and Reproducibility}\label{sec:formalization}
+
+Every theorem, quantitative inequality, exact minimax distance, realizability characterization, critical cutoff, scaling bound, regularity break, and benchmark bracket in this paper is backed by a machine-checked Lean~4 development comprising 55~modules and 485~top-level theorem and lemma declarations, compiled under Lean~4.34.0~\cite{deMouraUllrich2021} against Mathlib~\cite{Mathlib2020} (commit \texttt{5ed29652}). The detailed statement-by-statement mapping from paper theorems to exact Lean~4 declaration identifiers is collected in \Cref{app:mapping}.
+
+\subsection{Module Layers and Axiom Audit}\label{sec:formalization-layers}
+
+\Cref{tab:lean-layers} groups the 55~modules into seven dependency layers. The build verifier \texttt{check.py} compiles every module sequentially, appends an automated \texttt{\#print axioms} check to every exported theorem and lemma in an isolated build copy, and records the complete transcript in \texttt{verification.txt}. Across all 485~declarations:
+\begin{itemize}
+\item Zero compilation errors, zero warnings, and zero \texttt{sorry} placeholders occur.
+\item Zero custom \texttt{axiom} declarations are introduced; every declaration depends strictly on a subset of the three standard Lean foundation axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (with purely combinatorial contact and label lemmas depending on no axioms at all).
+\item All transcendental bounds (such as $\log r\le r-1$, $\sqrt{1+x^2}\le 1+x^2/2$, and rational enclosures for $\log 2$ from Mathlib) are proved inside Lean; no floating-point numbers printed by external scripts ever enter any Lean proof.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Seven-layer module architecture of the Lean~4 formalization (total: 55~modules, 485~declarations).}\label{tab:lean-layers}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.9cm}rr@{}}
+\toprule
+Layer & Modules Included & Mods & Decls \\
+\midrule
+1. Abstract \& Classical & \texttt{Marginal}, \texttt{ClassicalPrices}, \texttt{GateBounds}, \texttt{Experiments}, \texttt{FromGates} & 5 & 43 \\
+2. Single-Gate System & \texttt{SingleGate}, \texttt{OneInterval} & 2 & 23 \\
+3. Ports, Terms \& Legacy & \texttt{Sectors}, \texttt{Chains}, \texttt{Ports}, \texttt{Return}, \texttt{Copies}, \texttt{Combined}, \texttt{Contacts} & 7 & 68 \\
+4. Cutoff \& Reverse Ind. & \texttt{Arc}, \texttt{Reference}, \texttt{Transfer}, \texttt{Mesh}, \texttt{Sweep}, \texttt{Endpoint}, \texttt{Critical}, \texttt{Route}, \texttt{Physical}, \texttt{Diagonal}, \texttt{Bridge} & 11 & 97 \\
+5. Scaling \& Phase Trans. & \texttt{CostCeiling}, \texttt{Power}, \texttt{Slope}, \texttt{ChainPower}, \texttt{TwoSided}, \texttt{Scale}, \texttt{Slice}, \texttt{Ray}, \texttt{EdgeRates}, \texttt{Boundary}, \texttt{Sharpened}, \texttt{AtCut}, \texttt{Width} & 13 & 97 \\
+6. Tight Brackets \& Entry & \texttt{Guarded}, \texttt{Estimate}, \texttt{AC3Interval}, \texttt{LimitPlan}, \texttt{LimitPrice}, \texttt{Mirror}, \texttt{Angles}, \texttt{Payments}, \texttt{Results} & 9 & 60 \\
+7. Exact Distance \& Realiz. & \texttt{PartialBill}, \texttt{FiniteEntropy}, \texttt{EntropyProduct}, \texttt{RankCover}, \texttt{ExactDistance}, \texttt{PortDistance}, \texttt{CountableEntropy}, \texttt{Distance} & 8 & 97 \\
+\midrule
+\textbf{Total} & \textbf{All 55 verified modules (\texttt{verification.txt})} & \textbf{55} & \textbf{485} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trust Boundary and Independent Reproducibility}\label{sec:formalization-trust}
+
+An honest assessment of any conditional formalization separates unconditionally machine-checked results from explicitly parameterized external interfaces:
+\begin{enumerate}[label=\textup{(\arabic*)}, itemsep=2pt, topsep=3pt]
+\item \textbf{Unconditionally machine-checked core (\Cref{sec:classical}).} Every result in \Cref{sec:classical}---\Cref{lem:abstract-obstruction} for arbitrary partial bridges, \Cref{prop:classical-falls}, and the complete \Cref{thm:exact-distance} (universal $\jump/4$ and $\jump/2$ lower bounds across all 8 subsets and 12 marginals, the quantitative outside-feasibility separation $L/2$ and $L$, the explicit four-source finite and countable discrete Shannon entropy constructions, linear and matroid rank-mixture realizations, and the iff realizability and infimum characterization)---is verified unconditionally from Lean~4 and Mathlib alone, with no unformalized theorems remaining.
+\item \textbf{Explicitly parameterized SAC interfaces (\Cref{sec:single-gate,sec:cutoff,sec:scaling}).} As specified mathematically in \Cref{sec:sac-realizability}, the cited SAC rules of~\cite{OpenAI2026SAC} are passed into Lean theorems as explicit typed structure parameters (listed per theorem in \Cref{tab:master-index}). Exact classical distance specializations for the single-gate, partial-bridge (including $5/8\to 5/4$), full-bridge, and Benchmark~I--III bills are likewise derived inside Lean from those interfaces (with Benchmark~I's exact attainment explicitly taking the digit-column monotonicity rule in \texttt{PortDistance.Q\_distance\_of\_order}). Instantiating the SAC interfaces directly from an end-to-end Lean formalization of~\cite{OpenAI2026SAC} remains open future work.
+\item \textbf{Public archive, companion calculator, and verification.} The complete Lean~4 formalization (55~modules, 485~declarations), verification log, exact rational companion calculator (\texttt{price\_bounds.py}, tested by \texttt{test\_price.py}), and \LaTeX{} source are publicly archived at \url{https://github.com/raylee3037-arch/non-submodular-query-pricing-sac}. The Python calculator evaluates all applicable proven bounds in exact arbitrary-precision rational arithmetic, intersecting valid intervals and rounding outward only at final display. Running \texttt{python -B test\_price.py}, \texttt{python -B price\_bounds.py {-}{-}w5}, and \texttt{python -B check.py} (or \texttt{{-}{-}resume}) independently reproduces all numerical tables and re-verifies all 485~Lean declarations across 55~modules.
+\end{enumerate}

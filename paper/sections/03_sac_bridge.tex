@@ -1,0 +1,128 @@
+\section{SAC Preliminaries and Explicit Interface Specifications}\label{sec:sac-bridge}
+
+Following the conditional formalization boundary stated in \Cref{sec:intro-scope}, we accept the core calculus of OpenAI's simultaneous adelic comparison (SAC) preprint~\cite{OpenAI2026SAC} (commit \texttt{d8a83e95}, December~14, 2026) and import only the specific operations needed for our proofs as explicit mathematical interfaces. In this section we summarize those SAC operations and write out the exact mathematical axioms of each interface, together with how the SAC construction instantiates them, so that \Cref{sec:single-gate,sec:cutoff,sec:scaling} can be read as self-contained mathematics without consulting any Lean source files.
+
+\subsection{Selected Operations from Simultaneous Adelic Comparison}\label{sec:sac-ops}
+
+Fix a rescaled binary system with $q=2$ and angular line coordinate $u\in\bR$ measuring signed tangent distance from a reference direction. The angular measure on the line has density
+\begin{equation}\label{eq:angular-density}
+ d\omega(u) = \frac{du}{2(1+u^2)^{3/2}},
+ \qquad
+ \omega(I) = \int_I d\omega(u),
+\end{equation}
+and for a sector $Y$ of interest we set the normalized angular unit $\unitK = \omega(Y)\log 2 > 0$ (using natural logarithms throughout, matching~\cite{OpenAI2026SAC}; converting to bits scales all prices by $1/\log 2$).
+
+We rely on six core components of~\cite{OpenAI2026SAC}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textbf{Probes, lattice valuation, and periodic profiles} (\S4, \S10.6, \S10.12). For a fixed finite abelian port group and angular sector, probe equivalence classes form a modular metric lattice under join $\vee$ and meet $\wedge$. By SAC Proposition~4.22, the meet is witnessed by $(F\wedge G)(x)\colon \exists y,\, F(y),\, G(x-y)$ with seed identity $s(F\wedge G) = \Pi(F\vee G)$, and probe length $\ell$ is a strict valuation:
+\begin{equation}\label{eq:sac-valuation}
+ \ell(F\vee G) + \ell(F\wedge G) = \ell(F) + \ell(G),
+ \qquad
+ F\le G \text{ and } \ell(F)=\ell(G) \implies F=G.
+\end{equation}
+For binary windows folded modulo one period (\S10.6, \S10.12), two adjacent half-periods carry a profile $(h_1,h_2)\in [0,3]^2$ with length $\frac{h_1+h_2}{2}\unitK$; constant profiles $(a,a)$ represent ordinary vertical taps $\at{\cdot}{a}$ at height~$a$.
+\item \textbf{Affine temperature profiles and mask defects} (\S5, \S6.10). A point in the adelic parameter space induces an affine temperature function $f(u) = c_0 + c_1 u$ on the angular line. Reading a value $v$ on a sector $I$ at profile $g$ when $v$ is already tapped at profile $f$ incurs an increment bounded above by the angular mask defect
+\begin{equation}\label{eq:mask-defect}
+ \int_I \pospart{g(u)-f(u)}\,d\omega(u)\log 2,
+\end{equation}
+and on a fresh independent variable at floor $p$, successive taps increase cost by at least the integral of the upper-envelope mask gain (\S5.4).
+\item \textbf{Multiplication gates and temperature propagation} (\S6.10). A multiplication gate $\Gamma_J\colon I_1 \times I_2 \to J$ acts on strictly separated intervals with $J$ between $I_1$ and $I_2$. An \emph{equilibrium} satisfies $u = \lambda_1 u_1 + \lambda_2 u_2$ with $u\in J$, $u_i\in I_i$, $\lambda_i\ge 0$, and $\lambda_1+\lambda_2=1$. By SAC Lemma~6.10, if the inputs on $I_1,I_2$ are tapped at real temperatures $h_1,h_2$ (more generally, at supplied profiles $f_1,f_2$), and $f$ is a common affine temperature beam lying \emph{below} the available input profiles on both input sectors,
+\begin{equation}\label{eq:common-beam-order}
+ f(u_1) \;\le\; f_1(u_1) \quad (u_1\in I_1),
+ \qquad
+ f(u_2) \;\le\; f_2(u_2) \quad (u_2\in I_2),
+\end{equation}
+then a single point $p$ with temperature profile $f$ taps both inputs simultaneously and supplies the raw product---hence the output fragment on $J$---at profile $f|_J$. In particular, for scalar taps $h_1,h_2$, the output fragment on $J$ is supplied at temperature $h = \min_{\text{equilibria}}(\lambda_1 h_1+\lambda_2 h_2)$.
+\item \textbf{Term groups, persistence, and excision} (\S6.16, \S6.19). Terms built from independent leaves via group homomorphisms and fixed-parenthesization gates satisfy bi-additivity and compatibility with the modulo-2 reduction $\bZ/4 \to \bF_2$ and additive doubling $\bF_2 \hookrightarrow \bZ/4$ (\S6.16). Persistent supply $\supplies$ is preserved under arbitrary valid extensions; supplied readings add zero increment and can be excised from reading lists or additive sums without changing remaining increments (\S6.19).
+\item \textbf{Reindexing, translation, convexity, and decoupling} (\S6.23, \S6.24). By SAC Proposition~6.23, (i)~invertible triangular changes of variables preserve values, increments, and supplies; (ii)~common vertical translation preserves increments and supplies; and (iii)~total value with readings is jointly convex in base leg positions and probe translations, and monotone nondecreasing when strengthening base taps (remark following Proposition~6.23). By SAC Lemma~6.24 (\emph{Decoupling}), for a circuit combining term lists $x,y$ from two independent contexts, the joint increment of output readings is bounded below by the increment in the first context with $y$ set to zero.
+\item \textbf{Independent single-gate lower bound and interval narrowing} (\S14.3 and subsequent narrowing remark). For a multiplication gate $I_1,I_2\to J$ over $\bF_2$ acting on two fresh independent variables tapped at a common floor $a$, let $m_1,m_2>0$ satisfy $m_1+m_2=1$ and $m_1 I_1 + m_2 I_2 \subseteq J$, and put $\mathcal{H} = (m_1/\omega(I_1) + m_2/\omega(I_2))^{-1}$. If the log-oscillation of equilibrium shares satisfies $\log(\lambda_i/\lambda_i')\le\sigma$ for all equilibria, then SAC Theorem~14.3 bounds the increment $C_J$ of tapping the output at $a+h$ ($h>0$) by
+\begin{equation}\label{eq:sac-14-3}
+ h\,\mathcal{H}\,\pospart{\log 2 - \sigma} \;\le\; C_J \;\le\; h\,\omega(J)\log 2.
+\end{equation}
+Furthermore, the interval-narrowing remark following Theorem~14.3 in~\cite{OpenAI2026SAC} allows replacing $I_1,I_2$ by nondegenerate subintervals $K_i\subseteq I_i$ with $J_0 = m_1 K_1 + m_2 K_2$ strictly between $K_1,K_2$, subtracting at most $h(\log 2)\,\omega(J_0\setminus J)$ from~\eqref{eq:sac-14-3}. In particular, whenever $J_0\subseteq J$, the boundary penalty $\omega(J_0\setminus J)$ vanishes identically.
+\end{enumerate}
+
+\subsection{Mathematical Specification of the Formalized SAC Interfaces}\label{sec:sac-realizability}
+
+Every SAC-dependent theorem in \Cref{sec:single-gate,sec:cutoff,sec:scaling} accepts only the exact subset of the following five mathematical interfaces required for its statement. No critical height, gate numerical bound, or copy-comparison inequality is ever included in any interface.
+
+\paragraph{Interface~I: Single-Gate Pricing.}
+For $0<s\le 1/16$ and the symmetric sectors $I_1=[-s-s^3,-s+s^3]$, $I_2=[s-s^3,s+s^3]$, $J=[-s^3,s^3]$ of~\cite[\S14.3, Example]{OpenAI2026SAC}, a \emph{single-gate pricing model} consists of a cost function $\mathrm{cost}(a,b,t)\in\bR$ representing the increment of tapping $\Gamma_J(X,Y)$ at height $t$ above independent $\bF_2$-inputs tapped at heights $a,b$, satisfying two axioms:
+\begin{itemize}
+\item \emph{Equilibrium propagation:} if $t\le\lambda_1 a+\lambda_2 b$ for every equilibrium $u=\lambda_1 u_1+\lambda_2 u_2$ ($u_i\in I_i$, $u\in J$), then $\mathrm{cost}(a,b,t)=0$.
+\item \emph{Zero-floor field bracket:} if $t>0$ and $\sigma\ge 0$ bounds $\log(\lambda_i/\lambda_i')$ over all equilibria, then $t\,\mathcal{H}\,\pospart{\log 2-\sigma}\le\mathrm{cost}(0,0,t)\le t\,\omega(J)\log 2$.
+\end{itemize}
+Because $2s^3<s$ and $\tfrac{1}{2}I_1+\tfrac{1}{2}I_2=J$, SAC Lemma~6.10, \S6.19, and Theorem~14.3 instantiate Interface~I directly.
+
+\paragraph{Interface~II: Folded Port Lattice, Meet Readings, and Two-Coordinate Digit Site.}
+Fix a binary port sector with angular unit $\unitK=\omega(Y)\log 2$ and a lattice $P$ of probe equivalence classes bounded between heights $0$ and $3$.
+\begin{itemize}
+\item \emph{Folded half-period lattice:} an embedding $q\colon [0,3]^2\to P$ and length $\ell\colon P\to\bR$ satisfying $\ell(q(h_1,h_2))=\frac{h_1+h_2}{2}\unitK$, join preservation $q(f\vee g)=q(f)\vee q(g)$, and the strict valuation~\eqref{eq:sac-valuation}. By strictness, $q$ automatically preserves meets ($q(f\wedge g)=q(f)\wedge q(g)$).
+\item \emph{Paired readings and bridge regrouping:} given an inner background cost $\mathrm{old}\colon [0,3]\to\bR$, a reading functional assigns incremental fees $\mathrm{packet}(\cL,p)$ to finite lists $\cL$ of probe pairs $(F_i(v_i), G_i(v_i+y))$ with fresh independent zero-floor bits $v_i$ and a probe $p(y)$ on the shared difference $y$, together with the bridged reading $\mathrm{joined}(F_0,G_0,F_1,G_1)$ attaching $d = v_1+v_0$ at height~$3$. The interface specifies: (a)~for empty $\cL$, $\mathrm{packet}(\emptyset,q(a,a))=\mathrm{old}(a)$; (b)~for each pair $(F,G)$, the same expanded body supports both the pair reading (subtracting $\mathrm{seed}(F)+\mathrm{seed}(G)$) and the meet witness $(F\wedge G)(y)$ (subtracting $s(F\wedge G)=\mathrm{seed}(F)+\mathrm{seed}(G)+\ell(F\vee G)$ by SAC Proposition~4.22); and (c)~after attaching the bridge $d$ at height~$3$, the triangular reindexing $v_1\mapsto v_0+d$ (\S6.23(i)) separates out the bridge fee $3\unitK$ (\S6.19), after which adding the supplied value $d$ inside each height-$\le 3$ probe leaves the reading unchanged (\S4.3) and regroups the two pairs into the single joined pair $(F_0\vee F_1,\, G_0\vee G_1)$.
+\item \emph{Two-coordinate independent digit site:} for our variable-height bridge bills, the background $\mathrm{old}$ is instantiated specifically from two independent digits on the reflected sectors $I_X=[-s-s^3,-s+s^3]$ and $I_Y=[s-s^3,s+s^3]$ together with an optional held-term response $\mathrm{resp}(l,h)$: for binary flags $l,d\in\{0,1\}$ (indicating whether the $X$-digit is raised from $h_{\rm start}$ to $h_{\rm finish}$ and whether the held return is present) and $Y$-digit height $h\in[0,3]$,
+\begin{equation}\label{eq:digit-site}
+ \mathrm{old}_{l,d}(h) \;=\; \bigl((1-l)h_{\rm start}+l h_{\rm finish}-h_{\rm start}\bigr)\,\omega(I_X)\log 2
+ \;+\; h\,\omega(I_Y)\log 2 \;+\; d\,\mathrm{resp}(l,h).
+\end{equation}
+Because angular density~\eqref{eq:angular-density} is even, $\omega(I_X)=\omega(I_Y)$ and thus $\omega(I_X)\log 2 = \omega(I_Y)\log 2 = \unitK(s)$. Equation~\eqref{eq:digit-site} therefore simplifies identically to $h\unitK(s) + l(h_{\rm finish}-h_{\rm start})\unitK(s) + d\,\mathrm{resp}(l,h)$, matching SAC \S6.19 additivity of independent coordinate taps and conditional fee attachment.
+\end{itemize}
+All four raw half-bands of the physical contact windows lie in half-band indices $k\in[-10,-6]$, where $2^x\cdot 3 < 1$ satisfies the SAC~\S10.6 window descent condition; periodic maxima (\S10.12) then yield the exact folded profiles $(3,0)$, $(0,3)$, $(h,b)$, and $(b,h)$ used in \Cref{sec:cutoff}.
+
+\paragraph{Interface~III: Term Groups, Independent Chains, and Two-Copy Products.}
+Fix four sector slots $X,Y,J,W$ and fixed-bracketing gates $\Gamma_J\colon X\times Y\to J$ and $\Gamma_X\colon J\times W\to X$.
+\begin{itemize}
+\item \emph{Term calculus:} abelian groups of $\bF_2$- and $\bZ/4$-valued terms on each slot equipped with bi-additive gates, modulo-2 reduction $\bZ/4\to\bF_2$, doubling injection $\bF_2\hookrightarrow\bZ/4$, persistent supply predicate $\supplies$, and single-/two-term increments $c(\cdot@t)$ and $c(\cdot@t,\cdot@t)$ satisfying zero-cost supply, excision of supplied summands, and subadditivity of differences $c((u-v)@t)\le c(u@t,v@t)$ (SAC \S6.16, \S6.19).
+\item \emph{Independent chains and two-copy products:} a full-sector independent-chain cost functional obeying SAC Theorem~14.3, common-point translation, decoupling, and difference-tap exchange, linked to the term calculus by a \emph{two-copy product} interface expressing product additivity across two independent copies of the four-variable block $(\bar x,\bar y,a,w)$, invertible block triangular reindexing preserving all floor taps, and whole-list decoupling that zeros the original second copy (SAC \S6.19, \S6.23(i), \S6.24).
+\end{itemize}
+
+\paragraph{Interface~IV: Finite-List Tap Ledgers, Asymmetric Subinterval Patches, and Gate Links.}
+To prove the exact converse below $\hc(s)$ without assuming submodularity, we track finite lists of affine temperature beams $f(x)=b+mx$ on a fixed term's rescaled local angular interval $[0,L]$ ($L=2s^2$).
+\begin{itemize}
+\item \emph{Tap ledger:} a pair $(\mathrm{charge},\,\mathrm{fed})$ on a fixed term with supplied floor $a_0$, where $\mathrm{charge}(\cL)\ge 0$ is the incremental cost of reading a finite list $\cL$ of affine beams (with $\mathrm{charge}(\emptyset)=0$, list-inclusion monotonicity $\cL\subseteq\mathcal{M}\implies\mathrm{charge}(\cL)\le\mathrm{charge}(\mathcal{M})$, and $\mathrm{charge}(\cL)=0$ whenever every $g\in\cL$ is supplied), and $\mathrm{fed}$ is downward closed pointwise on $[0,L]$ ($g\le f$ on $[0,L]$ and $\mathrm{fed}(f)\implies\mathrm{fed}(g)$).
+\item \emph{Asymmetric subinterval reference gate:} for a subinterval patch $D=(K_1,K_2,J_0)$ with $K_i\subseteq I_i$ of half-widths $k,\rho$ and $J_0 = m_1 K_1 + m_2 K_2 \subseteq J$ strictly between $K_1,K_2$, a reference cost $\mathrm{cost}_D(f,g,t)$ for tapping the output on $J_0$ at beam $t$ above independent subinterval inputs tapped at beams $f,g$, obeying triangular reindexing to a common upper beam $a\ge f$ on $K_1$ and $a\ge g$ on $K_2$, decoupling to zero out the old inputs, common vertical translation $\mathrm{cost}_D(a,a,t)=\mathrm{cost}_D(0,0,t-a)$, mask monotonicity on $J_0$, and the SAC Theorem~14.3 lower bound~\eqref{eq:sac-14-3} on $(K_1,K_2,J_0)$ (with zero boundary penalty since $J_0\subseteq J$).
+\item \emph{Gate link $P\times Y\to O$:} connects an input ledger $P$ and a fresh independent right leaf $Y$ at floor $r$ to the output ledger $O$ via three SAC operations:
+ \begin{enumerate}[label=\textup{(\alph*)}]
+ \item \emph{Common-point beam transmission:} if $P.\mathrm{fed}(g)$ and $g\le r$ on the right sector $I_2$, then $O.\mathrm{fed}$ holds for $g$ restricted to the output sector $J$ (by~\eqref{eq:common-beam-order} and SAC Lemma~6.10).
+ \item \emph{Two-copy narrowing:} for any finite list $\cL$ on $P$, output test $t$ on $O$, patch $D$, and beam $g$ with $r\le g$ on $K_2$ and $g\le t$ on $J_0$, forming an independent product of $\cL$ and $[t]$ together with a fresh right subinterval variable $Y'$ on $K_2$ tapped at $g$, shifting the second copy by the first copy's left leaves and $Y'$, zeroing the second copy's original leaves (Lemma~6.24), and restricting the output test from $J$ to $J_0\subseteq J$ gives $P.\mathrm{charge}(\cL) + \mathrm{realCost}(\cL,D,g) \le P.\mathrm{charge}(\cL) + O.\mathrm{charge}([t])$.
+ \item \emph{Difference-tap patch exchange:} working after $\cL$, adjoining a fresh left subinterval variable $X'$ on $K_1$ tapped at $g-\Delta$ and reading the difference $D_{\rm tap}=\at{(P-X')}{g}$ makes the gate difference $(P-X')\cdot Y'$ supplied at $g$ by common-point multiplication, so the real output on $J_0$ and the reference output on $J_0$ are interchangeable in either reading order (\S6.19): $\mathrm{realCost}+\mathrm{afterReal} = \mathrm{refCost}+\mathrm{afterRef}$. Whenever $\cL$ already covers $g-\Delta$ on $K_1$ and $g$ on $[0,L]\setminus K_1$, the~\S5 mask defect~\eqref{eq:mask-defect} bounds $\mathrm{afterReal}\le\Delta\,\omega(K_1)\log 2$; conversely, zeroing the independent reference factor after reading the reference output (Lemma~6.24) gives $P.\mathrm{charge}(g::\cL)-P.\mathrm{charge}(\cL)\le\mathrm{afterRef}$.
+ \end{enumerate}
+\item \emph{Local rectangular mask cap:} on the final output ledger, if $\mathrm{fed}(f)$ holds and a constant target height $t$ satisfies $t\le f(x)+a$ on $[0,2k]$ and $t\le f(x)$ on $(2k,L]$, then $\mathrm{charge}([t])\le a\,\omega([0,2k])\log 2$ (directly from~\eqref{eq:mask-defect}).
+\end{itemize}
+
+\paragraph{Interface~V: Angular Convexity, Last-Gate Swap, and Quantitative Mask Witnesses.}
+For the repeated-variable four-gate chain $Q(w) = F(F(\bar x,\bar y,w),a,w)$ with outer height $h\ge 0$:
+\begin{itemize}
+\item \emph{Angular convexity and monotonicity:} equips $Q(w)$ with forward beam routes, independent comparison chains (Interface~IV), local rectangular mask caps, and the total-value properties of SAC Proposition~6.23(iii): the function $h\mapsto \mathrm{joined}(h)\coloneqq h\unitK(s)+\debt(h)$ is convex and nondecreasing on $[0,\infty)$.
+\item \emph{Last-gate swap trial:} replaces only the left input $P(w)=\Gamma_J(F(\bar x,\bar y,w),a)$ of the final gate by a fresh variable $\at{E}{p}$, attaches a guarded shift $w\mapsto w+z$ at height~$b$ tuned so $\Gamma_X(E,z)$ is supplied at $1/4$ and cancels, and decouples $(E,w)$ via SAC Lemma~6.24 while preserving the independent three-gate chain $P(z)$.
+\item \emph{Quantitative mask witnesses (modularly selected per theorem):}
+ \begin{enumerate}[label=\textup{(\alph*)}]
+ \item \emph{Fresh-leaf mask lower bound:} on the independent root $X$-leaf at floor $3$, whenever $g(x)\ge\max(3,f(x))+a$ on $[0,2k]$, $P.\mathrm{charge}([g,f])-P.\mathrm{charge}([f])\ge a\,\omega([0,2k])\log 2$ (SAC~\S5.4).
+ \item \emph{Subinterval first-gate tests:} on the equal-height first gate ($3,3\to J$), adjoining two fresh equal-width subinterval variables on $K_1,K_2$ of half-width $k$, reindexing, zeroing the original pair, and restricting the output test to $J_0\subseteq J$ bounds the first-gate charge below by the narrowed reference gate (SAC~\S14 narrowing remark).
+ \item \emph{Full angular shortfall integral:} on the final $X$-sector $[-s-s^3,-s+s^3]$, whenever the final ledger supplies a beam $f(x)=p+qx$ in local coordinate $x=s^2+y/s$ ($y\in[-s^3,s^3]$), the vertical tap at height~$t$ obeys the full SAC~\S5.4 mask integral
+ \begin{equation}\label{eq:vertical-mask-int}
+  P.\mathrm{charge}([t]) \;\le\; \log 2 \int_{-s^3}^{s^3} \pospart{t - \bigl(p + q(s^2+y/s)\bigr)}\,d\omega(-s+y).
+ \end{equation}
+ \end{enumerate}
+\end{itemize}
+
+\Cref{tab:sac-bridge} summarizes how each mathematical interface maps to~\cite{OpenAI2026SAC} and which results in \Cref{sec:single-gate,sec:cutoff,sec:scaling} invoke it. Notice that different theorems require strictly necessary subsets: the exact cutoff and partial-bridge sign law (\Cref{thm:main-cutoff}) use only Interfaces~II--IV and Angular convexity (no quantitative mask witnesses); the general two-regime scaling law (\Cref{thm:main-scaling}(i)) adds only fresh-leaf masks (or subinterval first-gate tests for $s\le 1/128$); and the full shortfall integral~\eqref{eq:vertical-mask-int} is used only for the tightened upper ceilings $d_s(5/4)/\unitK(s)<\frac{5}{4}s^2$ and Benchmarks~II--III.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of the five mathematical SAC interfaces, their sources in~\cite{OpenAI2026SAC}, and where they are used.}\label{tab:sac-bridge}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.6cm}l@{}}
+\toprule
+Mathematical Interface & Key Operations Imported & SAC~\cite{OpenAI2026SAC} Source & Used In \\
+\midrule
+I. Single-Gate Pricing & Equilibrium zero-cost supply; Thm.~14.3 bounds & \S6.10, \S6.19, Thm.~14.3 & \S\ref{sec:single-gate} \\
+II. Port Lattice \& Digit Site & Folded profiles, meet witness, bridge regrouping, \eqref{eq:digit-site} & Prop.~4.22, \S6.19/23, \S10.6/12 & \S\ref{sec:cutoff}--\S\ref{sec:scaling} \\
+III. Term Groups \& Products & $\bF_2/\bZ/4$ terms, excision, 2-copy split & \S6.16, \S6.19, \S6.23--24 & \S\ref{sec:cutoff}--\S\ref{sec:scaling} \\
+IV. Ledgers, Patches \& Links & Affine beam transfer~\eqref{eq:common-beam-order}, subinterval narrowing, patch swap, local cap & \S5, \S6.10/19/23/24, \S14 narrow & \S\ref{sec:cutoff}--\S\ref{sec:scaling} \\
+V(a). Angular Convexity & Convexity \& monotonicity of $h\unitK+\debt(h)$ & Prop.~6.23(iii) \& remark & \S\ref{sec:cutoff}--\S\ref{sec:scaling} \\
+V(b). Last-Gate Swap & Single-input swap \& guarded shift on gate~4 & \S4.5, \S6.19, \S6.23--24 & \S\ref{sec:scaling-benchmarks} \\
+V(c). Quantitative Masks & Fresh-leaf masks, gate-1 subintervals, integral~\eqref{eq:vertical-mask-int} & \S5.4 mask defect, \S14 narrow & \S\ref{sec:scaling} \\
+\bottomrule
+\end{tabular}
+\end{table}
