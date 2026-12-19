@@ -2,7 +2,7 @@
 
 **Guicong Li**
 
-[**Paper PDF**](paper/main.pdf) · **arXiv** *(forthcoming, `cs.IT` / `math.IT`)* · **Lean `4.34.0` + Mathlib** · [**485 Verified Declarations (`0 sorry`)**](verification.txt) · [**MIT License**](LICENSE)
+[**Paper PDF**](paper/main.pdf) · **Preprint (Dec 2026)** · **Lean `4.34.0` + Mathlib** · [**485 Verified Declarations (`0 sorry`)**](verification.txt) · [**MIT License**](LICENSE)
 
 ---
 
