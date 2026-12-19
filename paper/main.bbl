@@ -1,0 +1,51 @@
+\begin{thebibliography}{1}
+
+\bibitem{ChierichettiDasguptaKumar2022}
+Flavio Chierichetti, Anirban Dasgupta, and Ravi Kumar.
+\newblock On additive approximate submodularity.
+\newblock {\em Theoretical Computer Science}, 922:346--360, 2022.
+\newblock arXiv:2010.02912.
+
+\bibitem{CoverThomas2006}
+Thomas~M. Cover and Joy~A. Thomas.
+\newblock {\em Elements of Information Theory}.
+\newblock Wiley-Interscience, 2nd edition, 2006.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Fujishige2005}
+Satoru Fujishige.
+\newblock {\em Submodular Functions and Optimization}.
+\newblock Elsevier, 2nd edition, 2005.
+
+\bibitem{Hannula2024}
+Miika Hannula.
+\newblock Information inequality problem over set functions.
+\newblock In {\em 27th International Conference on Database Theory (ICDT 2024)}, volume 290 of {\em Leibniz International Proceedings in Informatics (LIPIcs)}, pages 19:1--19:20. Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik, 2024.
+
+\bibitem{OpenAI2026ATG}
+{OpenAI}.
+\newblock Arithmetic tensor geometry.
+\newblock Preprint, \url{https://github.com/openai/math}, commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}, December 2026.
+\newblock Dated December 11, 2026.
+
+\bibitem{OpenAI2026SAC}
+{OpenAI}.
+\newblock Simultaneous adelic comparison and arithmetic tensor geometry.
+\newblock Preprint, \url{https://github.com/openai/math}, commit \texttt{d8a83e95f2784780115951f4e26343f0de305676}, December 2026.
+\newblock Dated December 14, 2026.
+
+\bibitem{Oxley2011}
+James Oxley.
+\newblock {\em Matroid Theory}.
+\newblock Oxford University Press, 2nd edition, 2011.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

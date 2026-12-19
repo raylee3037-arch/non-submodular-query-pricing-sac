@@ -1,0 +1,39 @@
+% Single source of truth for mathematical notation and Lean cross-references.
+
+% Lean 4 declaration badges: \leantag always starts cleanly on its own subline
+\newcommand{\leantag}[1]{\mbox{}\par\nopagebreak\vspace{1.5pt}\begingroup\raggedright\noindent\textup{\textcolor{SlateGray}{\footnotesize\texttt{Lean:~#1}}}\par\endgroup\nopagebreak\smallskip\noindent}
+\newcommand{\leanref}[1]{\textup{\textcolor{SlateGray}{\texttt{\footnotesize [#1]}}}}
+\newcommand{\leanmod}[1]{\textup{\texttt{#1.lean}}}
+
+% Standard number sets
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bF}{\mathbb{F}}
+
+% Calligraphic environments & backgrounds
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+
+% Pricing, taps, and supply notation
+\newcommand{\at}[2]{#1\text{@}#2}
+\newcommand{\supplies}{\Vdash}
+\newcommand{\unitK}{K}
+\newcommand{\hc}{h_c}
+\newcommand{\debt}{d_s}
+\newcommand{\jump}{\Delta}
+\newcommand{\PhiScale}{\Phi}
+\newcommand{\ebreak}{e_*}
+
+% Classical information theory & rank
+\newcommand{\Hshannon}{H}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+
+% Convenient helpers
+\newcommand{\pospart}[1]{(#1)_+}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\DeclareMathOperator{\sgn}{sgn}

@@ -1,0 +1,41 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\input{macros}
+
+\title{\LARGE\bfseries Non-Submodular Query Pricing in Arithmetic Tensor Geometry:\\[3pt]
+\large Exact Cutoffs and Quadratic Vanishing}
+
+\author{Guicong Li}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In classical information theory, conditioning cannot increase entropy: under any fixed discrete joint distribution, enlarging the observed context never raises the marginal cost of a fresh query. The same decreasing-marginal law governs linear subspace dimension, matroid rank, and all nonnegative mixtures thereof. We prove that this submodularity barrier breaks cleanly inside the simultaneous adelic comparison (SAC) framework of arithmetic tensor geometry~\cite{OpenAI2026SAC}, and we determine the exact boundary, scaling, and classical approximation distance of the phenomenon.
+
+First, for any three-item partial-bridge bill with nested-evidence marginal rise $\Delta \ge 0$, every submodular or decreasing-marginal model incurs maximum $\ell_\infty$ error at least $\Delta/4$ across the eight subset bills and at least $\Delta/2$ across both the nested quote pair and all twelve first-time marginal queries. We prove a \emph{quantitative realizability and infimum characterization}: inside any monotone classical class between the finite discrete entropic region (or nonnegative rank mixtures) and the polymatroid cone, the bounds $\Delta/4$ (total bills) and $\Delta/2$ (all twelve marginals) are attained---or even approached arbitrarily closely in the infimum---\emph{if and only if} $0\le\Delta\le\min(2a,2d)$ and $d-\Delta/2\le p$; whenever these inequalities fail, $L \coloneqq \max\{\Delta-a,\Delta-d,d-p\} > \Delta/2$ forces every monotone model to incur error at least $L/2 > \Delta/4$ on total bills and at least $L > \Delta/2$ on marginals, whereas inside the feasible region a single explicit four-source finite discrete Shannon entropy model (equivalently, a four-term normal polymatroid) attains all three optima simultaneously. On a single symmetric binary multiplication gate of angular half-width $s^3$ ($0<s\le 1/16$), this yields a normalized rise $z/\unitK(s) \in (\tfrac{1}{2}-4s^2,\, \tfrac{1}{2}-s^2/5)$ approaching $1/2$ as $s\downarrow 0$, forcing macroscopic classical distance $> 31\unitK(s)/256$ on total bills and $> 31\unitK(s)/128$ on marginal quotes.
+
+Second, as our main technical result, we analyze a four-gate repeated-variable chain coupled to a variable-height two-port bridge ($0\le h\le b\le 3$). Combining an asymmetric-patch endpoint reverse induction with a two-copy guard cancellation, we prove the exact closed-form critical threshold $\hc(s) = \tfrac{5}{4} + \frac{16s^2-12s^4}{(1-6s^2)(1+2s^2)}$: strict non-submodularity (positive classical distance) occurs if and only if $b>h$ and $h<\hc(s)$. Third, without assuming a closed-form price formula, we prove a two-regime scaling law $\Delta/\unitK(s) = \Theta(\ell\min(1,x/s^2))$ where $x=\pospart{\hc(s)-h}$ and $\ell=\min(b-h,x)$, deduce \emph{quadratic vanishing with zero first derivative and no two-sided second-order expansion} at $h=\hc(s)$, establish $\Theta(s^6)$ normalized ($\Theta(s^9)$ unnormalized) residual scaling at the first-order approximation $h_1(s)=\tfrac{5}{4}+16s^2$, and resolve the borderline limit height $h=5/4$ at $s=2^{-40}$ as strictly positive. Every theorem in this paper is backed by 485 machine-checked declarations across 55 modules in Lean~4.34.0 with Mathlib using only the standard foundation axioms: all classical obstructions, exact distances, quantitative necessity bounds, and finite/countable entropy and rank constructions in \Cref{sec:classical} are verified unconditionally, while \Cref{sec:single-gate,sec:cutoff,sec:scaling} are verified conditional solely on explicit typed interfaces for the SAC rules.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/01_intro}
+\input{sections/02_classical}
+\input{sections/03_sac_bridge}
+\input{sections/04_single_gate}
+\input{sections/05_critical_cutoff}
+\input{sections/06_scaling_benchmarks}
+\input{sections/07_formalization}
+
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\appendix
+\input{sections/A_appendix}
+
+\end{document}
