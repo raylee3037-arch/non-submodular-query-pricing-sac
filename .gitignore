@@ -1,0 +1,24 @@
+# Lean build artifacts
+.build/
+.lake/
+*.olean
+*.ilean
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.blg
+paper/*.bbl.bak
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Release archives
+*.tar.gz
+*.zip
