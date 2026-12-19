@@ -1,0 +1,90 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    scale=0.95,
+    transform shape,
+    font=\footnotesize,
+    gate/.style={draw=InkBlue, fill=InkBlue!6, rounded corners=2pt, minimum width=1.45cm, minimum height=0.76cm, align=center},
+    nodebox/.style={draw=TealAccent, fill=TealAccent!6, rounded corners=2pt, minimum width=1.05cm, minimum height=0.64cm, align=center}
+]
+
+% Panel (a): Four-gate endpoint alignment
+\node[anchor=west, font=\small\bfseries, text=InkBlue] at (0, 3.55) {(a) Simultaneous endpoint alignment across four gates};
+
+\node[nodebox] (x0)  at (0.55, 2.35) {$X$\\[-1pt]\scriptsize $p_0=3$};
+\node[gate]    (g1)  at (2.65, 2.35) {$\Gamma_J$ (go)\\[-1pt]\scriptsize $\at{\bar y}{3}$};
+\node[gate]    (g2)  at (5.35, 2.35) {$\Gamma_X$ (back)\\[-1pt]\scriptsize $\at{w}{0}$};
+\node[gate]    (g3)  at (8.05, 2.35) {$\Gamma_J$ (go)\\[-1pt]\scriptsize $\at{a}{h}$};
+\node[gate]    (g4)  at (10.95, 2.35) {$\Gamma_X$ (back)\\[-1pt]\scriptsize $\at{w}{0}$};
+\node[nodebox, draw=RustAccent, fill=RustAccent!7] (out) at (13.15, 2.35) {$Q(w)$\\[-1pt]\scriptsize $p_4=vp_3$};
+
+\draw[->, thick, InkBlue] (x0) -- (g1);
+\draw[->, thick, InkBlue] (g1) -- node[above, yshift=2pt]{\scriptsize $p_1=3$} (g2);
+\draw[->, thick, InkBlue] (g2) -- node[above, yshift=2pt]{\scriptsize $p_2=3v$} (g3);
+\draw[->, thick, RustAccent] (g3) -- node[above, yshift=2pt, text=RustAccent]{\scriptsize $p_3$} node[below, yshift=-2pt, text=RustAccent, font=\scriptsize, align=center]{same\\[-2pt]$J$-end} (g4);
+\draw[->, thick, InkBlue] (g4) -- (out);
+
+\draw[->, dashed, SlateGray, bend right=22] (5.35, 1.92) to node[below, yshift=-2pt, font=\scriptsize, text=SlateGray]{same repeated leaf $w$ (decoupled via two-copy guard $w\mapsto w+z$)} (10.95, 1.92);
+
+% Divider
+\draw[SlateGray!35] (0, 0.85) -- (13.7, 0.85);
+
+% Panel (b): Asymmetric patch & upward affine mesh
+\node[anchor=west, font=\small\bfseries, text=InkBlue] at (0, 0.48) {(b) Asymmetric subinterval patch ($k\le \eta\rho$) and upward affine sweep};
+
+% Left mini-plot: angular line with K1 << K2
+\begin{scope}[shift={(0.2,-2.55)}]
+  \draw[->, thick, SlateGray] (0,0) -- (5.9,0) node[right]{\scriptsize $u$};
+  % Full sectors
+  \draw[line width=2.2pt, InkBlue!30] (0.35,0) -- (1.55,0);
+  \draw[line width=2.2pt, TealAccent!30] (2.35,0) -- (3.55,0);
+  \draw[line width=2.2pt, InkBlue!30] (4.25,0) -- (5.45,0);
+  \node[below, font=\scriptsize, text=SlateGray] at (0.95,-0.10) {$I_1\,(2e)$};
+  \node[below, font=\scriptsize, text=SlateGray] at (2.95,-0.10) {$J$};
+  \node[below, font=\scriptsize, text=SlateGray] at (4.85,-0.10) {$I_2$};
+
+  % Narrow subintervals K1 << K2 -> J0
+  \draw[line width=3.5pt, RustAccent] (0.87,0) -- (1.03,0);
+  \draw[line width=3.5pt, TealAccent] (2.77,0) -- (3.27,0);
+  \draw[line width=3.5pt, InkBlue]    (4.60,0) -- (5.40,0);
+  \node[above, font=\scriptsize, text=RustAccent] at (0.95,0.10) {$K_1\,(2k)$};
+  \node[above, font=\scriptsize, text=TealAccent] at (3.02,0.10) {$J_0\subseteq J$};
+  \node[above, font=\scriptsize, text=InkBlue]    at (5.00,0.10) {$K_2\,(2\rho)$};
+
+  % Supporting ray illustration (g above, f clearly separated below on left, crossing at K2)
+  \draw[thick, InkBlue] (0.3, 1.72) -- (5.45, 1.28) node[above right, font=\scriptsize, yshift=-2pt]{$g$};
+  \draw[thick, dashed, RustAccent] (0.3, 0.72) -- (5.45, 1.48) node[below right, font=\scriptsize, yshift=-1pt, text=RustAccent]{$f$};
+  \draw[<->, RustAccent] (0.95, 0.85) -- node[right, font=\scriptsize]{$\Delta$} (0.95, 1.62);
+  \node[align=center, font=\scriptsize, text=SlateGray] at (2.95,-0.88)
+    {$\omega(K_1)/\omega(K_2)\le 2\eta$\\[1pt]$c_{\rm ref}\ge (1-96\eta)\Delta\omega(K_1)\log 2$};
+\end{scope}
+
+% Right mini-plot: upward finite affine mesh g_{j,i}(x)
+\begin{scope}[shift={(7.55,-2.55)}]
+  \draw[->, thick, SlateGray] (0,0) -- (5.45,0) node[right]{\scriptsize $x\in[0,L]$};
+  \draw[->, thick, SlateGray] (0,0) -- (0,2.15) node[left, font=\scriptsize]{temp.};
+
+  % Floor a_0
+  \draw[dashed, SlateGray] (0,0.28) -- (5.05,0.28) node[right, font=\scriptsize]{$a_0$};
+  % Intermediate mesh rows j = 1, 2, 3
+  \draw[InkBlue!45] (0,0.68) -- (5.05,0.86);
+  \draw[InkBlue!65] (0,1.08) -- (5.05,1.22);
+  \draw[InkBlue!85] (0,1.48) -- (5.05,1.56);
+  % Target top beam g
+  \draw[very thick, RustAccent] (0,1.86) -- (5.05,1.80) node[right, font=\scriptsize, text=RustAccent]{$g$};
+
+  % Sample grid nodes x_i and step Delta
+  \foreach \xx in {0.6,1.6,2.6,3.6,4.6} {
+    \draw[SlateGray!40, dotted] (\xx,0) -- (\xx,1.84);
+    \fill[InkBlue] (\xx,1.12) circle (1.2pt);
+  }
+  \draw[<->, TealAccent] (1.6,1.15) -- node[right, font=\scriptsize]{$\le\Delta$} (1.6,1.51);
+  \draw[<->, SlateGray] (2.6,0.12) -- node[above, font=\scriptsize, yshift=-1pt]{$D$} (3.6,0.12);
+  \node[align=center, font=\scriptsize, text=SlateGray] at (2.7,-0.88)
+    {$n(N+1)$ finite patches,\quad $\Delta\le\kappa D^2$\\[1pt]total error $\le 576\eta M s L\log 2$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Geometric mechanism of the exact critical threshold $\hc(s)$ in \Cref{sec:cutoff}. \textbf{(a)}~Simultaneous endpoint alignment across the four gates preserves the shared $J$-endpoint between gates~3 and~4 while tracking the repeated leaf~$w$. \textbf{(b)}~For the converse on independent chains, choosing an asymmetric subinterval patch ($k\le\eta\rho$) drives the reference price arbitrarily close to the difference-reading capacity, and sweeping a finite upward affine mesh $g_{j,i}(x)$ bounds $c(g(P))$ by $n(N+1)c_T$ plus an arbitrarily small error.}\label{fig:endpoint-mesh}
+\end{figure}
